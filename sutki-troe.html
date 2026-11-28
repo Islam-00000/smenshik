@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>График сутки через трое (1/3): расчёт 24 часов и ночных — Сменщик</title>
+  <meta name="description" content="Как считается зарплата при графике сутки через трое (1/3): 24 часа смены, ночные с 22:00 до 06:00, переработка сверх нормы и праздники ×2." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://islam-00000.github.io/smenshik/sutki-troe.html" />
+  <link rel="icon" href="./favicon.png" type="image/png" />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#0b0d14; --surface:#11141c; --raised:#1a1e28; --hair:rgba(238,240,245,.08); --text:#eef0f5; --sec:#a3a9b8; --muted:#7a8296; --accent:#fbbf24; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Golos Text',-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .wrap { max-width:840px; margin:0 auto; padding:24px 16px 64px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:20px; border-bottom:1px solid var(--hair); margin-bottom:32px; flex-wrap:wrap; }
+    .brand { display:inline-flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:500; font-size:17px; }
+    .brand img { width:28px; height:28px; border-radius:6px; }
+    .btn { display:inline-flex; align-items:center; height:40px; padding:0 16px; border-radius:8px; background:var(--text); color:#07080d; font-weight:500; font-size:13.5px; text-decoration:none; }
+    .btn-sec { background:var(--raised); color:var(--text); border:1px solid var(--hair); }
+    .crumb { font-size:13px; color:var(--muted); margin-bottom:12px; }
+    .crumb a { color:var(--sec); text-decoration:none; }
+    h1 { font-size:clamp(26px,4vw,36px); font-weight:500; line-height:1.15; margin-bottom:14px; letter-spacing:-.02em; }
+    .lead { font-size:16px; color:var(--sec); margin-bottom:28px; }
+    .card { background:var(--surface); border:1px solid var(--hair); border-radius:14px; padding:20px; margin-bottom:16px; }
+    h2 { font-size:19px; font-weight:500; margin-bottom:10px; color:var(--text); }
+    p, li { font-size:14.5px; color:var(--sec); margin-bottom:10px; }
+    ul { padding-left:20px; }
+    .mono { font-family:'JetBrains Mono',monospace; color:var(--accent); }
+    .cta-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+    footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--hair); font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    footer a { color:var(--sec); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html"><img src="./favicon.png" alt="Сменщик" /><span>Сменщик</span></a>
+      <a class="btn" href="./index.html?p=1-3">Открыть калькулятор 1/3</a>
+    </header>
+    <div class="crumb"><a href="./index.html">Главная</a> / Сутки через трое (1/3)</div>
+    <h1>График сутки через трое (1/3): расчёт 24 часов и переработок</h1>
+    <p class="lead">При дежурствах 1/3 сотрудник работает 24 часа и отдыхает 72 часа. В месяце получается 7 или 8 смен — от 168 до 192 часов.</p>
+
+    <div class="card">
+      <h2>Ночные часы в суточной смене</h2>
+      <p>В каждых сутках ровно <span class="mono">8 ночных часов</span> (с 22:00 до 06:00). За 7 суточных смен набегает <span class="mono">56 ч</span> ночных, которые оплачиваются с надбавкой от +20%.</p>
+    </div>
+
+    <div class="card">
+      <h2>Норма часов и переработка</h2>
+      <p>Когда в 31-дневном месяце выпадает 8 суточных смен, суммарная выработка составляет <span class="mono">192 ч</span> вместо стандартной нормы ~168 ч. Включите в калькуляторе «Считать переработку ×1.5», чтобы сразу увидеть размер доплаты за сверхурочные.</p>
+      <div class="cta-row">
+        <a class="btn" href="./index.html?p=1-3">Рассчитать 1/3 онлайн</a>
+        <a class="btn btn-sec" href="./index.html?p=1-2">Посчитать сутки через двое (1/2)</a>
+        <a class="btn btn-sec" href="https://www.rustore.ru/catalog/app/com.smena.shiftsalary" target="_blank" rel="noopener">Скачать в RuStore</a>
+      </div>
+    </div>
+
+    <footer>
+      <div>© 2026 Сменщик</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="./index.html">Калькулятор</a>
+        <a href="./2-2.html">График 2/2</a>
+        <a href="./nochnye-smeny.html">Ночные ТК РФ</a>
+        <a href="./privacy.html">Конфиденциальность</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

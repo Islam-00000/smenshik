@@ -4,23 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Сменщик — График смен 2/2, 5/2, 1/3 и калькулятор зарплаты онлайн</title>
-  <meta name="description" content="Бесплатный онлайн-календарь смен (2/2, 3/3, 4/2, 5/2, сутки через трое, день/ночь, вахта 15/15) и точный расчёт зарплаты с ночными и праздничными ×2 по ТК РФ, НДФЛ и авансом." />
+  <meta name="description" content="Онлайн-календарь смен (2/2, 3/3, 4/2, 5/2, сутки через трое, день/ночь, вахта 15/15) и точный расчёт зарплаты с ночными и праздничными ×2 по ТК РФ, НДФЛ и авансом." />
   <meta name="keywords" content="график смен, калькулятор зарплаты, 2 через 2, 3 через 3, 5/2, сутки через трое, день ночь 48, ночные часы ТК РФ, праздничные х2, расчёт аванса, сменщик" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#05070B" />
+  <meta name="theme-color" content="#0b0d14" />
+  <!-- После регистрации в Яндекс Вебмастере и Google Search Console вставьте мета-теги подтверждения ниже -->
+  <!-- <meta name="yandex-verification" content="ВАШ_КОД" /> -->
+  <!-- <meta name="google-site-verification" content="ВАШ_КОД" /> -->
   <link rel="canonical" href="https://islam-00000.github.io/smenshik/" />
   <link rel="icon" href="./favicon.png" type="image/png" />
   <link rel="manifest" href="./manifest.webmanifest" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
   <!-- OpenGraph / Telegram / VK -->
   <meta property="og:title" content="Сменщик — График смен и калькулятор зарплаты онлайн" />
-  <meta property="og:description" content="Посчитайте график смен, ночные доплаты, праздничные ×2, аванс и точную зарплату на руки за 10 секунд." />
+  <meta property="og:description" content="Графики 2/2, 5/2, сутки через трое, ночные доплаты по ТК РФ, праздничные ×2, аванс и зарплата на руки." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:url" content="https://islam-00000.github.io/smenshik/" />
   <meta property="og:image" content="https://islam-00000.github.io/smenshik/og-cover.png" />
 
-  <!-- Структурированные данные для Яндекса и Google -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,7 +52,7 @@
             "name": "Как рассчитываются ночные часы по ТК РФ?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "По ст. 96 и ст. 154 ТК РФ ночным считается время с 22:00 до 06:00 (8 часов за ночную или суточную смену), а минимальная доплата составляет 20% от часовой тарифной ставки."
+              "text": "По ст. 96 и ст. 154 ТК РФ ночным считается время с 22:00 до 06:00 (до 8 часов за ночную или суточную смену), а минимальная доплата составляет 20% от часовой тарифной ставки."
             }
           },
           {
@@ -79,7 +85,7 @@
   }
   </script>
 
-  <!-- Загрузчик РСЯ (Яндекс.Реклама) — раскомментируйте после привязки домена и модерации -->
+  <!-- Загрузчик РСЯ — раскомментируйте после привязки домена и модерации -->
   <!--
   <script>window.yaContextCb=window.yaContextCb||[]</script>
   <script src="https://yandex.ru/ads/system/context.js" async></script>
@@ -87,392 +93,815 @@
 
   <style>
     :root {
-      --bg: #05070B;
-      --surface: #0C1018;
-      --glass: rgba(255, 255, 255, 0.045);
-      --glass-border: rgba(255, 255, 255, 0.09);
-      --glass-top: rgba(255, 255, 255, 0.17);
-      --text: #F8FAFC;
-      --text-sec: #94A3B8;
-      --text-muted: #64748B;
-      --accent: #3B82F6;
-      --day: #38BDF8;
-      --night: #A78BFA;
-      --full: #FBBF24;
-      --green: #10B981;
-      --red: #F87171;
+      --bg-deep: #07080d;
+      --bg: #0b0d14;
+      --surface: #11141c;
+      --surface-raised: #1a1e28;
+      --surface-hover: #212634;
+      --hairline: rgba(238, 240, 245, 0.08);
+      --hairline-strong: rgba(238, 240, 245, 0.16);
+      --text: #eef0f5;
+      --text-sec: #a3a9b8;
+      --text-muted: #7a8296;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.34);
+      --night: #a78bfa;
+      --night-dim: rgba(167, 139, 250, 0.12);
+      --night-border: rgba(167, 139, 250, 0.34);
+      --full: #fbbf24;
+      --full-dim: rgba(251, 191, 36, 0.12);
+      --full-border: rgba(251, 191, 36, 0.34);
+      --positive: #4cc38a;
+      --negative: #e5484d;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-sans);
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
-      background-image:
-        radial-gradient(circle at 50% -10%, rgba(37, 99, 235, 0.2), transparent 45%),
-        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.07), transparent 35%);
+      font-size: 14px;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
 
     .container {
-      max-width: 1060px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 18px 16px 64px;
+      padding: 0 24px 80px;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px 64px; }
     }
 
-    /* Шапка */
-    header {
+    /* Навигация */
+    .topbar-wrap {
+      border-bottom: 1px solid var(--hairline);
+      background: rgba(11, 13, 20, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .topbar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0 24px;
-      flex-wrap: wrap;
+      gap: 16px;
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: 0 16px; }
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      text-decoration: none;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
       color: var(--text);
+      text-decoration: none;
     }
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--glass-border);
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline);
     }
-    .brand-badge {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.15);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      color: #93C5FD;
-      font-weight: 700;
-    }
-    .header-actions {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 24px;
     }
-    .btn-primary {
+    .nav-links a {
+      color: var(--text-sec);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      transition: color 140ms var(--ease);
+    }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+
+    /* Кнопки */
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 16px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #3B82F6, #2563EB);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
       font-size: 13.5px;
-      border: 1px solid rgba(255,255,255,0.2);
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      font-weight: 500;
+      text-decoration: none;
       cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), transform 120ms var(--ease);
+      white-space: nowrap;
     }
-    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
-    .btn-ghost {
+    .btn:active { transform: scale(0.98); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .btn-lg { height: 44px; padding: 0 20px; font-size: 14px; }
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg-deep);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    .btn-primary:hover { background: #ffffff; }
+    .btn-secondary {
+      background: var(--surface-raised);
+      color: var(--text);
+      border-color: var(--hairline);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--hairline-strong); }
+
+    /* Hero: асимметричный split с реальным интерфейсом приложения */
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: center;
+      padding: 56px 0 64px;
+      border-bottom: 1px solid var(--hairline);
+      animation: fadeRise 380ms var(--ease) both;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 -24px;
+      background-image:
+        linear-gradient(to right, rgba(238, 240, 245, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(238, 240, 245, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 72% 76% at 50% 45%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 45%, #000 30%, transparent 100%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .hero > * { min-width: 0; }
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 36px;
+        padding: 32px 0 48px;
+      }
+    }
+    .status-line {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 9px 13px;
-      border-radius: 13px;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      transition: background 0.15s ease;
-      text-decoration: none;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text-sec);
+      margin-bottom: 20px;
+      max-width: 100%;
     }
-    .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--positive);
+      flex-shrink: 0;
+    }
+    .status-line strong { color: var(--text); font-weight: 500; }
 
-    /* Стеклянные карточки */
-    .glass {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-top);
+    .hero h1 {
+      font-size: clamp(27px, 4.4vw, 48px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 16px;
+      overflow-wrap: break-word;
+    }
+    .hero-sub {
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text-sec);
+      max-width: 34rem;
+      margin-bottom: 28px;
+    }
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Устройство с реальными скриншотами приложения */
+    .device-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .phone-frame {
+      width: 288px;
+      background: linear-gradient(180deg, #1b202c 0%, #0b0d14 100%);
+      border-radius: 32px;
+      padding: 10px;
+      border: 1px solid var(--hairline-strong);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 28px 64px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+    .phone-frame::before {
+      content: "";
+      position: absolute;
+      left: -3px;
+      top: 112px;
+      width: 2px;
+      height: 44px;
+      border-radius: 2px 0 0 2px;
+      background: rgba(238, 240, 245, 0.16);
+    }
+    .phone-frame::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 140px;
+      width: 2px;
+      height: 60px;
+      border-radius: 0 2px 2px 0;
+      background: rgba(238, 240, 245, 0.16);
+    }
+    .phone-screen {
       border-radius: 22px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      background: #05070B;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      aspect-ratio: 640 / 1344;
+      position: relative;
+    }
+    .phone-notch {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #07080d;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .phone-screen img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 220ms var(--ease);
+      display: block;
+    }
+    .phone-screen img.active {
+      opacity: 1;
+    }
+    .screen-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .screen-tab {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 0;
+      background: transparent;
+      color: var(--text-sec);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .screen-tab:hover { color: var(--text); }
+    .screen-tab.active {
+      background: var(--surface-raised);
+      color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .screen-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      min-height: 18px;
+    }
+
+    /* Рабочая область калькулятора */
+    .section {
+      padding: 64px 0 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+    .section-head p {
+      color: var(--text-sec);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .workbench {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .workbench > * { min-width: 0; }
+    @media (max-width: 900px) {
+      .workbench { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
       padding: 20px;
     }
 
-    .hero {
-      text-align: center;
-      max-width: 740px;
-      margin: 0 auto 22px;
-    }
-    .hero h1 {
-      font-size: clamp(25px, 4.3vw, 39px);
-      line-height: 1.15;
-      letter-spacing: -0.9px;
-      margin-bottom: 10px;
-    }
-    .hero p {
-      color: var(--text-sec);
-      font-size: 15px;
-    }
-
-    /* Статус сегодняшнего дня */
-    .today-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 12px 18px;
-      margin-bottom: 18px;
-      border-radius: 16px;
-      background: rgba(255,255,255,0.035);
-      border: 1px solid var(--glass-border);
-      font-size: 13.5px;
-    }
-    .today-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .today-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
-    }
-    .today-next {
-      color: var(--text-sec);
-      font-size: 13px;
-    }
-
-    /* Основная сетка */
-    .workspace {
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-    @media (max-width: 880px) {
-      .workspace { grid-template-columns: 1fr; }
-    }
-
-    .section-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
+    .group-label {
+      font-size: 12px;
+      font-weight: 500;
       color: var(--text-muted);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .group-divider {
+      height: 1px;
+      background: var(--hairline);
+      margin: 20px 0;
     }
 
     .field { margin-bottom: 12px; }
+    .field:last-child { margin-bottom: 0; }
     .field-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
+      margin-bottom: 12px;
     }
+    .field-row .field { margin-bottom: 0; }
     .field label {
       display: block;
       font-size: 12.5px;
       color: var(--text-sec);
-      margin-bottom: 5px;
-      font-weight: 600;
+      margin-bottom: 6px;
+      font-weight: 400;
     }
     select, input[type="number"], input[type="date"] {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(12, 16, 24, 0.92);
-      border: 1px solid var(--glass-border);
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--surface-raised);
+      border: 1px solid var(--hairline);
       color: var(--text);
-      font-size: 14px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
       outline: none;
-      transition: border-color 0.15s ease;
+      transition: border-color 140ms var(--ease);
+    }
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 32px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a3a9b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      cursor: pointer;
+    }
+    input[type="number"], input[type="date"] {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
     select:focus, input:focus { border-color: var(--accent); }
 
+    /* Конструктор своего цикла */
+    .custom-cycle-box {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg-deep);
+      border: 1px solid var(--hairline);
+      margin-bottom: 12px;
+    }
+    .custom-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .custom-grid label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .custom-grid input {
+      height: 34px;
+      padding: 0 8px;
+      text-align: center;
+    }
+    .cycle-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .cycle-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-raised);
+      color: var(--text-muted);
+    }
+    .cycle-pill.day { background: var(--accent-dim); border-color: var(--accent-border); color: var(--accent); }
+    .cycle-pill.night { background: var(--night-dim); border-color: var(--night-border); color: var(--night); }
+    .cycle-pill.full { background: var(--full-dim); border-color: var(--full-border); color: var(--full); }
+
+    /* Кастомный Switch вместо стандартного браузерного чекбокса */
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--glass-border);
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--surface-raised);
+      border: 1px solid var(--hairline);
       margin-top: 8px;
       font-size: 13px;
+      color: var(--text-sec);
       cursor: pointer;
       user-select: none;
-      gap: 10px;
+      gap: 12px;
+      transition: border-color 140ms var(--ease);
+    }
+    .toggle-row:hover { border-color: var(--hairline-strong); color: var(--text); }
+    .switch-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+    .switch-wrap input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .switch-track {
+      width: 36px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--bg-deep);
+      border: 1px solid var(--hairline-strong);
+      position: relative;
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: transform 160ms var(--ease), background-color 160ms var(--ease);
+    }
+    .switch-wrap input:checked + .switch-track {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+    }
+    .switch-wrap input:checked + .switch-track::after {
+      transform: translateX(16px);
+      background: var(--accent);
+    }
+    .switch-wrap input:focus-visible + .switch-track {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
-    /* Карточка зарплаты */
-    .salary-box {
-      margin-bottom: 16px;
+    /* Карточка расчёта */
+    .main-col {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 20px;
     }
-    .salary-top {
+    .salary-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      gap: 16px;
       flex-wrap: wrap;
-      gap: 10px;
+      margin-bottom: 16px;
     }
-    .salary-total {
-      font-size: clamp(28px, 4vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.8px;
+    .salary-caption {
+      font-size: 13px;
+      color: var(--text-sec);
+      margin-bottom: 6px;
+    }
+    .salary-figure {
+      font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      color: #fff;
-      line-height: 1.1;
+      font-size: clamp(28px, 4vw, 36px);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
-    .salary-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .summary-badge {
-      padding: 6px 11px;
-      border-radius: 10px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--glass-border);
+    .meta-pill {
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--surface-raised);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-mono);
       font-size: 12.5px;
       color: var(--text-sec);
-      font-variant-numeric: tabular-nums;
     }
-    .progress-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+
+    .progress-block {
+      margin-bottom: 16px;
     }
     .progress-head {
       display: flex;
       justify-content: space-between;
       font-size: 12px;
-      color: var(--text-sec);
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
     }
     .progress-track {
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.07);
+      height: 4px;
+      border-radius: 4px;
+      background: var(--surface-raised);
       overflow: hidden;
     }
     .progress-fill {
       height: 100%;
       width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #38BDF8, #3B82F6);
-      transition: width 0.25s ease;
+      background: var(--accent);
+      transition: transform 240ms var(--ease), width 240ms var(--ease);
     }
-    .salary-sub-grid {
+
+    .stats-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 680px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 520px) {
-      .salary-sub-grid { grid-template-columns: 1fr 1fr; }
+      .panel { padding: 16px 14px; }
+      .screen-tab { padding: 0 9px; font-size: 12px; }
+      .topbar .btn { padding: 0 12px; font-size: 12.5px; }
     }
-    .stat-pill {
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.035);
-      border: 1px solid var(--glass-border);
+    .stat-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-raised);
+      border: 1px solid var(--hairline);
     }
-    .stat-pill span {
+    .stat-card span {
       display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .stat-card strong {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* Быстрые пресеты под полями ввода */
+    .quick-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .quick-chip {
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: var(--bg-deep);
+      border: 1px solid var(--hairline);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
       font-size: 11px;
+      cursor: pointer;
+      transition: color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .quick-chip:hover { color: var(--text); border-color: var(--hairline-strong); }
+
+    /* Прогноз на 6 месяцев (диаграмма) */
+    .forecast-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .forecast-meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
       color: var(--text-sec);
     }
-    .stat-pill strong {
-      font-size: 15px;
-      font-variant-numeric: tabular-nums;
+    .forecast-meta strong {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--text);
+    }
+    .forecast-bars {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+      height: 196px;
+      padding-top: 32px;
+      border-bottom: 1px solid var(--hairline);
+      position: relative;
+    }
+    @media (max-width: 520px) {
+      .forecast-bars { gap: 4px; height: 164px; }
+      .bar-val { font-size: 9.5px; }
+      .forecast-labels { gap: 4px; }
+      .forecast-labels span { font-size: 10px; }
+    }
+    .forecast-avg-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed rgba(238, 240, 245, 0.16);
+      pointer-events: none;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 8px;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0 0 10px;
+      font-family: inherit;
+    }
+    .bar-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: color 140ms var(--ease);
+      white-space: nowrap;
+    }
+    .bar-rect {
+      width: 100%;
+      max-width: 54px;
+      min-height: 12px;
+      border-radius: 6px 6px 2px 2px;
+      background: var(--surface-raised);
+      border: 1px solid var(--hairline);
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), height 240ms var(--ease);
+    }
+    .bar-col:hover .bar-rect {
+      background: var(--surface-hover);
+      border-color: var(--hairline-strong);
+    }
+    .bar-col:hover .bar-val { color: var(--text); }
+    .bar-col.active .bar-rect {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+    }
+    .bar-col.active .bar-val { color: var(--accent); }
+    .forecast-labels {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 8px;
+      text-align: center;
+    }
+    .forecast-labels span {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .forecast-labels span.active {
+      color: var(--text);
+      font-weight: 500;
     }
 
     details.breakdown {
-      border-top: 1px solid var(--glass-border);
-      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 12px;
+      margin-bottom: 16px;
     }
     details.breakdown summary {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #93C5FD;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-sec);
       cursor: pointer;
       list-style: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    details.breakdown summary::after { content: "Развернуть ▾"; font-size: 11.5px; color: var(--text-sec); }
-    details.breakdown[open] summary::after { content: "Свернуть ▴"; }
+    details.breakdown summary:hover { color: var(--text); }
+    details.breakdown summary::after { content: "Показать детали"; font-size: 12px; color: var(--text-muted); }
+    details.breakdown[open] summary::after { content: "Скрыть детали"; }
     .breakdown-rows {
-      margin-top: 10px;
+      margin-top: 12px;
       display: grid;
-      gap: 6px;
+      gap: 8px;
       font-size: 13px;
     }
     .breakdown-row {
       display: flex;
       justify-content: space-between;
       color: var(--text-sec);
-      font-variant-numeric: tabular-nums;
     }
-    .breakdown-row strong { color: var(--text); }
+    .breakdown-row strong {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      color: var(--text);
+    }
 
-    /* Панель экспорта над/под календарём */
-    .export-bar {
+    .toolbar-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 2px;
-    }
-
-    /* Кисть смен */
-    .brush-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      padding: 8px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid var(--glass-border);
-    }
-    .brush-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      padding: 0 6px;
-    }
-    .brush-chip {
-      padding: 6px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--glass-border);
-      background: rgba(255,255,255,0.03);
-      color: var(--text-sec);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .brush-chip:hover { color: var(--text); background: rgba(255,255,255,0.07); }
-    .brush-chip.active {
-      background: rgba(59, 130, 246, 0.22);
-      border-color: rgba(59, 130, 246, 0.65);
-      color: #fff;
     }
 
     /* Календарь */
@@ -480,22 +909,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 8px;
+      margin-bottom: 16px;
     }
-    .cal-month-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .cal-month {
+    .cal-title {
       font-size: 18px;
-      font-weight: 700;
+      font-weight: 500;
     }
-    .cal-hint {
-      font-size: 11.5px;
+    .cal-sub {
+      font-size: 12.5px;
       color: var(--text-muted);
+      margin-top: 2px;
     }
     .cal-nav {
       display: flex;
@@ -503,59 +928,92 @@
       align-items: center;
       flex-wrap: wrap;
     }
-    .icon-btn {
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
+    .ctrl-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 6px;
+      background: var(--surface-raised);
+      border: 1px solid var(--hairline);
       color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
       cursor: pointer;
-      font-weight: 600;
-      font-size: 13px;
-      transition: background 0.15s ease;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
     }
-    .icon-btn:hover { background: rgba(255,255,255,0.09); }
-    .icon-btn-danger {
-      color: var(--red);
-      border-color: rgba(248, 113, 113, 0.3);
-      background: rgba(248, 113, 113, 0.08);
+    .ctrl-btn:hover { background: var(--surface-hover); border-color: var(--hairline-strong); }
+    .ctrl-btn-danger { color: var(--negative); }
+
+    .brush-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--bg-deep);
+      border: 1px solid var(--hairline);
+      margin-bottom: 16px;
     }
-    .icon-btn-danger:hover { background: rgba(248, 113, 113, 0.18); }
+    .brush-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 0 6px;
+    }
+    .brush-chip {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-sec);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .brush-chip:hover { background: var(--surface-raised); color: var(--text); }
+    .brush-chip.active {
+      background: var(--surface-raised);
+      border-color: var(--hairline-strong);
+      color: var(--text);
+    }
 
     .weekdays, .days-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .weekdays, .days-grid { gap: 4px; }
     }
     .weekdays div {
       text-align: center;
       font-size: 12px;
       color: var(--text-muted);
-      font-weight: 600;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
     }
-    .weekdays div:nth-child(6),
-    .weekdays div:nth-child(7) { color: #94A3B8; }
 
     .day-cell {
       height: 60px;
-      border-radius: 14px;
+      border-radius: 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      font-variant-numeric: tabular-nums;
-      border: 1px solid transparent;
+      gap: 2px;
+      background: var(--surface-raised);
+      border: 1px solid var(--hairline);
       user-select: none;
       cursor: pointer;
       position: relative;
-      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 140ms var(--ease), transform 120ms var(--ease);
     }
-    .day-cell:hover { border-color: rgba(255,255,255,0.22); }
-    .day-cell:active { transform: scale(0.94); }
-    .day-cell.muted { opacity: 0.24; }
-    .day-cell.today { border-color: #fff !important; }
+    .day-cell:hover { border-color: var(--hairline-strong); }
+    .day-cell:active { transform: scale(0.97); }
+    .day-cell.muted { opacity: 0.28; }
+    .day-cell.today { border-color: var(--text) !important; }
     .day-cell.has-override::after {
       content: "";
       position: absolute;
@@ -570,40 +1028,51 @@
       position: absolute;
       top: 4px;
       left: 5px;
-      font-size: 9px;
-      font-weight: 800;
-      color: var(--red);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--negative);
       line-height: 1;
     }
     .day-cell.shift-day {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: rgba(56, 189, 248, 0.32);
+      background: var(--accent-dim);
+      border-color: var(--accent-border);
     }
     .day-cell.shift-night {
-      background: rgba(167, 139, 250, 0.14);
-      border-color: rgba(167, 139, 250, 0.35);
+      background: var(--night-dim);
+      border-color: var(--night-border);
     }
     .day-cell.shift-full {
-      background: rgba(251, 191, 36, 0.13);
-      border-color: rgba(251, 191, 36, 0.35);
+      background: var(--full-dim);
+      border-color: var(--full-border);
     }
-    .day-num { font-size: 15px; font-weight: 700; }
-    .day-meta { font-size: 10.5px; font-weight: 700; }
+    .day-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .day-meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+    }
 
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--glass-border);
+      gap: 16px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
       font-size: 12px;
       color: var(--text-sec);
     }
     .legend-item {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
     .dot {
       width: 8px;
@@ -611,40 +1080,117 @@
       border-radius: 50%;
     }
 
-    /* Популярные графики в 1 клик (SEO + быстрый старт) */
-    .presets-strip {
-      margin-top: 22px;
-    }
+    /* Популярные графики */
     .presets-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 880px) {
+      .presets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 500px) {
+      .presets-grid { grid-template-columns: minmax(0, 1fr); }
     }
     .preset-card {
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
       text-align: left;
       color: var(--text);
       cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.12s ease;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
     }
     .preset-card:hover {
-      border-color: rgba(59, 130, 246, 0.55);
-      transform: translateY(-1px);
+      background: var(--surface-raised);
+      border-color: var(--hairline-strong);
     }
-    .preset-card strong { display: block; font-size: 14px; margin-bottom: 3px; }
-    .preset-card span { font-size: 12px; color: var(--text-sec); }
+    .preset-card strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .preset-card span {
+      font-size: 12.5px;
+      color: var(--text-sec);
+    }
 
-    /* Слоты РСЯ скрыты до модерации площадки */
+    /* Блок мобильного приложения с реальным скриншотом */
+    .app-showcase {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 800px) {
+      .app-showcase {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 24px 20px;
+      }
+    }
+    .app-showcase h2 {
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+    .app-showcase-lead {
+      color: var(--text-sec);
+      font-size: 15px;
+      margin-bottom: 20px;
+      max-width: 34rem;
+    }
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-sec);
+      font-size: 14px;
+    }
+    .feature-icon {
+      width: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .showcase-visual {
+      display: flex;
+      justify-content: center;
+    }
+    .mini-phone {
+      width: 224px;
+      background: var(--bg-deep);
+      border-radius: 22px;
+      padding: 8px;
+      border: 1px solid var(--hairline-strong);
+    }
+    .mini-phone img {
+      width: 100%;
+      display: block;
+      border-radius: 14px;
+    }
+
+    /* Слот РСЯ (скрыт до подключения домена и модерации) */
     .ad-slot {
       display: none;
-      margin: 22px 0;
+      margin: 32px 0 0;
       min-height: 96px;
-      border-radius: 18px;
+      border-radius: 12px;
       overflow: hidden;
-      text-align: center;
     }
     .ad-slot.ad-active {
       display: flex;
@@ -652,110 +1198,102 @@
       justify-content: center;
     }
 
-    /* Промо-блок приложения */
-    .app-promo {
-      margin-top: 24px;
+    /* FAQ */
+    .faq-list {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 18px;
-      align-items: center;
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.13), rgba(15, 23, 42, 0.65));
+      gap: 8px;
     }
-    @media (max-width: 720px) {
-      .app-promo { grid-template-columns: 1fr; }
-    }
-    .app-promo h2 { font-size: 22px; margin-bottom: 10px; }
-    .app-promo ul {
-      list-style: none;
-      color: var(--text-sec);
-      font-size: 14px;
-      display: grid;
-      gap: 7px;
-      margin-bottom: 18px;
-    }
-
-    /* FAQ / SEO блок */
-    .faq-section { margin-top: 26px; }
-    .faq-section h2 {
-      font-size: 20px;
-      margin-bottom: 14px;
-      letter-spacing: -0.3px;
-    }
-    .faq-list { display: grid; gap: 10px; }
     details.faq-item {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: 16px;
-      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 16px 20px;
     }
     details.faq-item summary {
-      font-weight: 600;
+      font-weight: 500;
       font-size: 14.5px;
+      color: var(--text);
       cursor: pointer;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    details.faq-item summary::after { content: "+"; font-size: 18px; color: var(--text-sec); }
+    details.faq-item summary::after { content: "+"; font-size: 18px; color: var(--text-muted); }
     details.faq-item[open] summary::after { content: "−"; }
     details.faq-item p {
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 13.5px;
       color: var(--text-sec);
       line-height: 1.6;
     }
 
+    /* Футер */
     footer {
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--glass-border);
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 16px;
       color: var(--text-muted);
       font-size: 13px;
     }
-    footer a { color: var(--text-sec); text-decoration: none; }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    footer a {
+      color: var(--text-sec);
+      text-decoration: none;
+      transition: color 140ms var(--ease);
+    }
     footer a:hover { color: var(--text); }
 
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: rgba(16, 185, 129, 0.96);
-      color: #05070B;
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 10px 18px;
-      border-radius: 12px;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--surface-raised);
+      border: 1px solid var(--hairline-strong);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 8px;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.2s ease;
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
       z-index: 200;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
-    /* Стиль печати табеля (Ctrl+P / PDF) */
     @media print {
       body { background: #fff !important; color: #000 !important; }
-      header, .hero, .today-banner, aside, .brush-bar, .cal-nav, .export-bar,
-      .presets-strip, .app-promo, .faq-section, .ad-slot, footer, .toast {
+      .topbar-wrap, .hero, .panel-settings, .brush-bar, .cal-nav, .toolbar-actions,
+      .presets-section, .app-section, .faq-section, .ad-slot, footer, .toast {
         display: none !important;
       }
-      .workspace { display: block !important; }
-      .glass {
+      .workbench { display: block !important; }
+      .panel {
         background: #fff !important;
         border: 1px solid #cbd5e1 !important;
         color: #000 !important;
-        backdrop-filter: none !important;
+        margin-bottom: 16px;
       }
-      .salary-total, .stat-pill strong, .breakdown-row strong, .day-num { color: #000 !important; }
-      .stat-pill span, .breakdown-row, .cal-hint { color: #475569 !important; }
-      .day-cell { border: 1px solid #cbd5e1 !important; color: #000 !important; }
+      .salary-figure, .stat-card strong, .breakdown-row strong, .day-num { color: #000 !important; }
+      .stat-card { background: #f8fafc !important; border-color: #cbd5e1 !important; }
+      .day-cell { border: 1px solid #cbd5e1 !important; background: #fff !important; }
       .day-cell.shift-day { background: #e0f2fe !important; }
       .day-cell.shift-night { background: #ede9fe !important; }
       .day-cell.shift-full { background: #fef3c7 !important; }
@@ -765,265 +1303,420 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <div class="topbar-wrap">
+    <header class="topbar">
       <a class="brand" href="./">
-        <img class="brand-logo" src="./favicon.png" alt="Сменщик" width="34" height="34" />
+        <img src="./favicon.png" alt="Сменщик" width="28" height="28" />
         <span>Сменщик</span>
-        <span class="brand-badge">WEB</span>
       </a>
-      <div class="header-actions">
-        <button class="btn-ghost" id="shareLinkBtn" type="button">Ссылка на график</button>
-        <button class="btn-ghost" id="copyReportBtn" type="button">Скопировать табель</button>
-        <a class="btn-primary" href="https://www.rustore.ru/catalog/app/com.smena.shiftsalary" target="_blank" rel="noopener">
-          Скачать в RuStore
-        </a>
-      </div>
+      <nav class="nav-links">
+        <a href="#calculator">Калькулятор</a>
+        <a href="#app">Приложение</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="btn btn-primary" href="https://www.rustore.ru/catalog/app/com.smena.shiftsalary" target="_blank" rel="noopener">
+        Скачать в RuStore
+      </a>
     </header>
+  </div>
 
+  <div class="container">
     <section class="hero">
-      <h1>График смен и точный расчёт зарплаты онлайн</h1>
-      <p>Поддерживает графики 2/2, 3/3, 4/2, 5/2, сутки через трое, вахту 15/15, смены по 11ч (с обедом), ночные и праздничные ×2 по ТК РФ.</p>
+      <div>
+        <div class="status-line">
+          <span class="status-dot" id="todayDot"></span>
+          <span id="todayStatusText"><strong>Сегодня</strong>: расчёт графика</span>
+          <span id="todayNextText" style="color: var(--text-muted);"></span>
+        </div>
+
+        <h1>График смен и расчёт зарплаты без лишних таблиц</h1>
+        <p class="hero-sub">
+          Циклы 2/2, 3/3, 5/2 и сутки через трое, ночные доплаты по ТК РФ, праздничные ×2, аванс и налог в одном расписании. Работает прямо в браузере и в приложении для Android.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-lg btn-primary" href="#calculator">Открыть калькулятор</a>
+          <a class="btn btn-lg btn-secondary" href="https://www.rustore.ru/catalog/app/com.smena.shiftsalary" target="_blank" rel="noopener">
+            Скачать для Android
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Без регистрации
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Данные хранятся локально
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Экспорт в .ics календарь
+          </span>
+        </div>
+      </div>
+
+      <div class="device-stage">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen" id="phoneScreen">
+            <img src="./screen-calendar.jpg" alt="Главный экран приложения Сменщик с календарём и расчётом зарплаты" class="active" data-screen="calendar" />
+            <img src="./screen-analytics.jpg" alt="Экран аналитики дохода и прогноза выплат по датам в Сменщик" data-screen="analytics" />
+            <img src="./screen-cycle.jpg" alt="Умный генератор графика смен 2/2, 1/3, 5/2 в Сменщик" data-screen="cycle" />
+            <img src="./screen-settings.jpg" alt="Экран тарифов, ночных доплат и коэффициентов переработок в Сменщик" data-screen="settings" />
+          </div>
+        </div>
+
+        <div class="screen-tabs" id="screenTabs" role="tablist" aria-label="Экраны приложения">
+          <button type="button" class="screen-tab active" data-target="calendar" data-caption="Главный экран: календарь смен и расчёт дохода">Календарь</button>
+          <button type="button" class="screen-tab" data-target="analytics" data-caption="Аналитика смены, ставка в час и прогноз аванса">Аналитика</button>
+          <button type="button" class="screen-tab" data-target="cycle" data-caption="Умный цикл: 2/2, 5/2, 1/3 и День / Ночь / 48">Циклы</button>
+          <button type="button" class="screen-tab" data-target="settings" data-caption="Настройка почасовой ставки, оклада и ночных">Тарифы</button>
+        </div>
+        <div class="screen-caption" id="screenCaption">Главный экран: календарь смен и расчёт дохода</div>
+      </div>
     </section>
 
-    <div class="today-banner" id="todayBanner">
-      <div class="today-left">
-        <span class="today-dot" id="todayDot"></span>
-        <strong id="todayStatusText">Сегодня: расчёт...</strong>
-      </div>
-      <div class="today-next" id="todayNextText"></div>
-    </div>
-
-    <main class="workspace">
-      <!-- Левая колонка: настройки -->
-      <aside class="glass">
-        <div class="section-title">Параметры графика</div>
-
-        <div class="field">
-          <label for="pattern">График работы</label>
-          <select id="pattern">
-            <option value="2-2-day">2 / 2 (Дневные смены)</option>
-            <option value="2-2-dn">2 / 2 (День · Ночь · 2 вых.)</option>
-            <option value="4-dn">День / Ночь / 48 (Д · Н · Отсып · Вых)</option>
-            <option value="3-3-day">3 / 3 (Дневные смены)</option>
-            <option value="4-2-day">4 / 2 (Дневные смены)</option>
-            <option value="5-2">Пятидневка 5 / 2 (Пн–Пт, 8ч)</option>
-            <option value="1-3">Сутки через трое (1 / 3, 24ч)</option>
-            <option value="1-2">Сутки через двое (1 / 2, 24ч)</option>
-            <option value="15-15">Вахта 15 / 15</option>
-          </select>
-        </div>
-
-        <div class="field" id="startDateWrap">
-          <label for="startDate">Первый рабочий день цикла</label>
-          <input type="date" id="startDate" />
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="dayHours">Дневная (часов)</label>
-            <input type="number" id="dayHours" value="12" min="1" max="24" step="0.5" />
-          </div>
-          <div class="field">
-            <label for="nightShiftHours">Ночная (часов)</label>
-            <input type="number" id="nightShiftHours" value="12" min="1" max="24" step="0.5" />
-          </div>
-        </div>
-
-        <div class="section-title" style="margin-top: 14px;">Оплата и налоги</div>
-
-        <div class="field">
-          <label for="payMode">Режим оплаты</label>
-          <select id="payMode">
-            <option value="hourly">Почасовая ставка (₽/час)</option>
-            <option value="per_shift">За смену (₽/смена)</option>
-            <option value="monthly_fixed">Оклад в месяц (₽)</option>
-          </select>
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="rate">Ставка (₽)</label>
-            <input type="number" id="rate" value="450" min="0" step="50" />
-          </div>
-          <div class="field">
-            <label for="nightBonus">Ночные (%)</label>
-            <input type="number" id="nightBonus" value="20" min="0" max="100" />
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="bonus">Премия (₽)</label>
-            <input type="number" id="bonus" value="0" min="0" step="500" />
-          </div>
-          <div class="field">
-            <label for="penalty">Штраф / вычет (₽)</label>
-            <input type="number" id="penalty" value="0" min="0" step="100" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="normHours">Норма часов в месяце (для прогресса)</label>
-          <input type="number" id="normHours" value="168" min="40" max="300" step="1" />
-        </div>
-
-        <label class="toggle-row">
-          <span>Двойная оплата праздников РФ (×2)</span>
-          <input type="checkbox" id="autoHolidays" checked />
-        </label>
-
-        <label class="toggle-row">
-          <span>Вычитать НДФЛ 13% (на руки)</span>
-          <input type="checkbox" id="netToggle" checked />
-        </label>
-      </aside>
-
-      <!-- Правая колонка: доход + календарь -->
-      <div>
-        <div class="glass salary-box">
-          <div class="salary-top">
-            <div>
-              <div class="section-title" style="margin-bottom: 4px;" id="salaryLabel">Прогноз на руки (после НДФЛ 13%)</div>
-              <div class="salary-total" id="totalSalary">0 ₽</div>
-            </div>
-            <div class="salary-actions">
-              <div class="summary-badge" id="shiftsSummary">0 смен · 0 ч</div>
-            </div>
-          </div>
-
-          <div class="progress-wrap">
-            <div class="progress-head">
-              <span id="normLabel">Выработка: 0 / 168 ч</span>
-              <span id="overtimeLabel">0%</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="progressFill"></div>
-            </div>
-          </div>
-
-          <div class="salary-sub-grid">
-            <div class="stat-pill">
-              <span>Аванс (1–15)</span>
-              <strong id="advancePay">0 ₽</strong>
-            </div>
-            <div class="stat-pill">
-              <span>Зарплата (16–31)</span>
-              <strong id="finalPay">0 ₽</strong>
-            </div>
-            <div class="stat-pill">
-              <span>Ночные + Праздн.</span>
-              <strong id="nightPay">0 ₽</strong>
-            </div>
-          </div>
-
-          <details class="breakdown">
-            <summary>Подробная ведомость расчёта</summary>
-            <div class="breakdown-rows" id="breakdownRows"></div>
-          </details>
-
-          <div class="export-bar">
-            <button type="button" class="btn-ghost" id="downloadIcsBtn">В Календарь (.ics)</button>
-            <button type="button" class="btn-ghost" id="printBtn">Печать / PDF</button>
-          </div>
-        </div>
-
-        <div class="glass">
-          <div class="cal-header">
-            <div class="cal-month-wrap">
-              <div class="cal-month" id="monthTitle">Ноябрь 2026</div>
-              <div class="cal-hint">Выберите кисть и нажимайте по датам в календаре</div>
-            </div>
-            <div class="cal-nav">
-              <button class="icon-btn" id="prevMonth" title="Предыдущий месяц">←</button>
-              <button class="icon-btn" id="todayBtn">Сегодня</button>
-              <button class="icon-btn" id="nextMonth" title="Следующий месяц">→</button>
-              <button class="icon-btn icon-btn-danger" id="resetOverridesBtn" title="Сбросить ручные правки дней">Сброс</button>
-            </div>
-          </div>
-
-          <div class="brush-bar" id="brushBar">
-            <span class="brush-label">Кисть:</span>
-            <button type="button" class="brush-chip active" data-brush="cycle">По кругу</button>
-            <button type="button" class="brush-chip" data-brush="day">День</button>
-            <button type="button" class="brush-chip" data-brush="night">Ночь</button>
-            <button type="button" class="brush-chip" data-brush="full">Сутки 24ч</button>
-            <button type="button" class="brush-chip" data-brush="holiday">Праздник ×2</button>
-            <button type="button" class="brush-chip" data-brush="off">Выходной</button>
-            <button type="button" class="brush-chip" data-brush="auto">Сбросить день</button>
-          </div>
-
-          <div class="weekdays">
-            <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
-          </div>
-          <div class="days-grid" id="daysGrid"></div>
-
-          <div class="legend">
-            <div class="legend-item"><span class="dot" style="background: var(--day)"></span> Дневная</div>
-            <div class="legend-item"><span class="dot" style="background: var(--night)"></span> Ночная (8ч ТК РФ)</div>
-            <div class="legend-item"><span class="dot" style="background: var(--full)"></span> Сутки 24ч / ручная правка</div>
-            <div class="legend-item"><span style="color: var(--red); font-weight: 800;">×2</span> Праздничная смена</div>
-          </div>
+    <section class="section" id="calculator">
+      <div class="section-head">
+        <div>
+          <h2>Калькулятор смен и дохода</h2>
+          <p>Все изменения автоматически сохраняются в вашем браузере</p>
         </div>
       </div>
-    </main>
 
-    <!-- Быстрый выбор популярных графиков (SEO + UX) -->
-    <section class="presets-strip">
-      <div class="section-title">Популярные графики в 1 клик</div>
+      <div class="workbench">
+        <!-- Левая панель -->
+        <aside class="panel panel-settings">
+          <div class="group-label">Параметры графика</div>
+
+          <div class="field">
+            <label for="pattern">График работы</label>
+            <select id="pattern">
+              <option value="2-2-day">2 / 2 (Дневные смены)</option>
+              <option value="2-2-dn">2 / 2 (День · Ночь · 2 вых)</option>
+              <option value="4-dn">День / Ночь / 48 (Д · Н · Отсып · Вых)</option>
+              <option value="3-3-day">3 / 3 (Дневные смены)</option>
+              <option value="4-2-day">4 / 2 (Дневные смены)</option>
+              <option value="5-2">Пятидневка 5 / 2 (Пн–Пт, 8ч)</option>
+              <option value="1-3">Сутки через трое (1 / 3, 24ч)</option>
+              <option value="1-2">Сутки через двое (1 / 2, 24ч)</option>
+              <option value="15-15">Вахта 15 / 15</option>
+              <option value="custom">Свой график (конструктор)</option>
+            </select>
+          </div>
+
+          <div class="custom-cycle-box" id="customCycleWrap" style="display: none;">
+            <div class="group-label" style="margin-bottom: 8px;">Конструктор последовательности</div>
+            <div class="custom-grid">
+              <div class="field">
+                <label for="cDay">День</label>
+                <input type="number" id="cDay" value="2" min="0" max="15" />
+              </div>
+              <div class="field">
+                <label for="cNight">Ночь</label>
+                <input type="number" id="cNight" value="0" min="0" max="15" />
+              </div>
+              <div class="field">
+                <label for="cFull">24ч</label>
+                <input type="number" id="cFull" value="0" min="0" max="15" />
+              </div>
+              <div class="field">
+                <label for="cOff">Вых</label>
+                <input type="number" id="cOff" value="2" min="0" max="15" />
+              </div>
+            </div>
+            <div class="cycle-preview" id="customCyclePreview"></div>
+          </div>
+
+          <div class="field" id="startDateWrap">
+            <label for="startDate">Первый рабочий день цикла</label>
+            <input type="date" id="startDate" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="dayHours">Дневная (ч)</label>
+              <input type="number" id="dayHours" value="12" min="1" max="24" step="0.5" />
+              <div class="quick-row">
+                <button type="button" class="quick-chip" data-fill-target="dayHours" data-fill-val="8">8ч</button>
+                <button type="button" class="quick-chip" data-fill-target="dayHours" data-fill-val="11">11ч</button>
+                <button type="button" class="quick-chip" data-fill-target="dayHours" data-fill-val="12">12ч</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="nightShiftHours">Ночная (ч)</label>
+              <input type="number" id="nightShiftHours" value="12" min="1" max="24" step="0.5" />
+              <div class="quick-row">
+                <button type="button" class="quick-chip" data-fill-target="nightShiftHours" data-fill-val="8">8ч</button>
+                <button type="button" class="quick-chip" data-fill-target="nightShiftHours" data-fill-val="11">11ч</button>
+                <button type="button" class="quick-chip" data-fill-target="nightShiftHours" data-fill-val="12">12ч</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="group-divider"></div>
+          <div class="group-label">Оплата и налоги</div>
+
+          <div class="field">
+            <label for="payMode">Режим оплаты</label>
+            <select id="payMode">
+              <option value="hourly">Почасовая ставка (₽/ч)</option>
+              <option value="per_shift">За смену (₽/смена)</option>
+              <option value="monthly_fixed">Оклад в месяц (₽)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="rate">Ставка (₽)</label>
+              <input type="number" id="rate" value="450" min="0" step="50" />
+              <div class="quick-row">
+                <button type="button" class="quick-chip" data-fill-target="rate" data-fill-val="350">350</button>
+                <button type="button" class="quick-chip" data-fill-target="rate" data-fill-val="450">450</button>
+                <button type="button" class="quick-chip" data-fill-target="rate" data-fill-val="600">600</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="nightBonus">Ночные (%)</label>
+              <input type="number" id="nightBonus" value="20" min="0" max="100" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="bonus">Премия (₽)</label>
+              <input type="number" id="bonus" value="0" min="0" step="500" />
+            </div>
+            <div class="field">
+              <label for="penalty">Вычет (₽)</label>
+              <input type="number" id="penalty" value="0" min="0" step="100" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="normHours">Норма часов в месяце</label>
+            <input type="number" id="normHours" value="168" min="40" max="300" step="1" />
+          </div>
+
+          <label class="toggle-row">
+            <span>Считать переработку ×1.5 сверх нормы</span>
+            <span class="switch-wrap">
+              <input type="checkbox" id="overtimeToggle" />
+              <span class="switch-track"></span>
+            </span>
+          </label>
+
+          <label class="toggle-row">
+            <span>Двойная оплата праздников РФ (×2)</span>
+            <span class="switch-wrap">
+              <input type="checkbox" id="autoHolidays" checked />
+              <span class="switch-track"></span>
+            </span>
+          </label>
+
+          <label class="toggle-row">
+            <span>Вычитать НДФЛ 13% (на руки)</span>
+            <span class="switch-wrap">
+              <input type="checkbox" id="netToggle" checked />
+              <span class="switch-track"></span>
+            </span>
+          </label>
+        </aside>
+
+        <!-- Правая колонка -->
+        <div class="main-col">
+          <div class="panel">
+            <div class="salary-head">
+              <div>
+                <div class="salary-caption" id="salaryLabel">Прогноз на руки (после НДФЛ 13%)</div>
+                <div class="salary-figure" id="totalSalary">0 ₽</div>
+              </div>
+              <div class="meta-pill" id="shiftsSummary">0 смен · 0 ч</div>
+            </div>
+
+            <div class="progress-block">
+              <div class="progress-head">
+                <span id="normLabel">Выработка: 0 / 168 ч</span>
+                <span id="overtimeLabel">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span>Аванс (1–15)</span>
+                <strong id="advancePay">0 ₽</strong>
+              </div>
+              <div class="stat-card">
+                <span>Зарплата (16–31)</span>
+                <strong id="finalPay">0 ₽</strong>
+              </div>
+              <div class="stat-card">
+                <span>Ночные + Праздн.</span>
+                <strong id="nightPay">0 ₽</strong>
+              </div>
+              <div class="stat-card">
+                <span>В среднем / смена</span>
+                <strong id="avgShiftPay">0 ₽</strong>
+              </div>
+            </div>
+
+            <details class="breakdown">
+              <summary>Ведомость расчёта</summary>
+              <div class="breakdown-rows" id="breakdownRows"></div>
+            </details>
+
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-secondary" id="copyReportBtn">Скопировать табель</button>
+              <button type="button" class="btn btn-secondary" id="shareLinkBtn">Ссылка на график</button>
+              <button type="button" class="btn btn-secondary" id="downloadIcsBtn">В Календарь (.ics)</button>
+              <button type="button" class="btn btn-secondary" id="printBtn">Печать / PDF</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="cal-header">
+              <div>
+                <div class="cal-title" id="monthTitle">Ноябрь 2026</div>
+                <div class="cal-sub">Выберите кисть и нажмите на день, чтобы изменить смену</div>
+              </div>
+              <div class="cal-nav">
+                <button type="button" class="ctrl-btn" id="prevMonth" aria-label="Предыдущий месяц">←</button>
+                <button type="button" class="ctrl-btn" id="todayBtn">Сегодня</button>
+                <button type="button" class="ctrl-btn" id="nextMonth" aria-label="Следующий месяц">→</button>
+                <button type="button" class="ctrl-btn ctrl-btn-danger" id="resetOverridesBtn">Сброс</button>
+              </div>
+            </div>
+
+            <div class="brush-bar" id="brushBar">
+              <span class="brush-label">Кисть:</span>
+              <button type="button" class="brush-chip active" data-brush="cycle">По кругу</button>
+              <button type="button" class="brush-chip" data-brush="day">День</button>
+              <button type="button" class="brush-chip" data-brush="night">Ночь</button>
+              <button type="button" class="brush-chip" data-brush="full">Сутки 24ч</button>
+              <button type="button" class="brush-chip" data-brush="holiday">Праздник ×2</button>
+              <button type="button" class="brush-chip" data-brush="off">Выходной</button>
+              <button type="button" class="brush-chip" data-brush="auto">Сбросить день</button>
+            </div>
+
+            <div class="weekdays">
+              <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+            </div>
+            <div class="days-grid" id="daysGrid"></div>
+
+            <div class="legend">
+              <div class="legend-item"><span class="dot" style="background: var(--accent)"></span> Дневная</div>
+              <div class="legend-item"><span class="dot" style="background: var(--night)"></span> Ночная (8ч ТК РФ)</div>
+              <div class="legend-item"><span class="dot" style="background: var(--full)"></span> Сутки 24ч / ручная правка</div>
+              <div class="legend-item"><span class="mono" style="color: var(--negative); font-weight: 500;">×2</span> Праздничная смена</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="forecast-head">
+              <div>
+                <div class="cal-title">Прогноз дохода на 6 месяцев</div>
+                <div class="cal-sub">Нажмите на столбец, чтобы открыть нужный месяц в календаре</div>
+              </div>
+              <div class="forecast-meta">
+                <span>Средний: <strong id="forecastAvg">0 ₽</strong></span>
+                <span>За год (~): <strong id="forecastYear">0 ₽</strong></span>
+              </div>
+            </div>
+            <div class="forecast-bars" id="forecastBars"></div>
+            <div class="forecast-labels" id="forecastLabels"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section presets-section">
+      <div class="section-head">
+        <div>
+          <h2>Популярные графики в 1 клик</h2>
+          <p>Нажмите на шаблон, чтобы сразу перестроить расписание</p>
+        </div>
+      </div>
       <div class="presets-grid">
         <button type="button" class="preset-card" data-preset="2-2-day" data-dh="12">
-          <strong>График 2/2 по 12 часов</strong>
-          <span>Классика для офисов, продаж и заводов</span>
+          <strong>График 2/2 по 12 ч</strong>
+          <span>Классический сменный цикл</span>
         </button>
         <button type="button" class="preset-card" data-preset="2-2-day" data-dh="11">
-          <strong>2/2 по 11ч (склад / ритейл)</strong>
+          <strong>2/2 по 11 ч (склад, ритейл)</strong>
           <span>12ч смена за вычетом 1ч обеда</span>
         </button>
         <button type="button" class="preset-card" data-preset="4-dn" data-dh="12">
           <strong>День / Ночь / 48</strong>
-          <span>День → Ночь → Отсыпной → Выходной</span>
+          <span>День, ночь, отсыпной, выходной</span>
         </button>
         <button type="button" class="preset-card" data-preset="1-3" data-dh="12">
           <strong>Сутки через трое (1/3)</strong>
-          <span>Для охраны, МЧС, медицины и дежурств</span>
+          <span>Дежурства по 24 часа</span>
         </button>
       </div>
     </section>
 
-    <!-- Слот РСЯ #1 -->
     <div class="ad-slot" id="yandex_rtb_R-A-0000000-1"></div>
 
-    <!-- Промо мобильного приложения -->
-    <section class="glass app-promo">
-      <div>
-        <div class="section-title" style="color: #93C5FD;">Мобильное приложение Android</div>
-        <h2>В приложении «Сменщик» ещё удобнее</h2>
-        <ul>
-          <li>✓ Работает полностью офлайн без интернета и браузера</li>
-          <li>✓ Режим «Кисть смен» — разметка месяца за 3 секунды</li>
-          <li>✓ Заметки к сменам, переработки с коэффициентом и праздничные ×2</li>
-          <li>✓ Аналитика за месяц и экспорт табеля в мессенджеры</li>
-        </ul>
-        <a class="btn-primary" href="https://www.rustore.ru/catalog/app/com.smena.shiftsalary" target="_blank" rel="noopener">
-          Установить из RuStore (бесплатно)
-        </a>
-      </div>
-      <div style="text-align: center; color: var(--text-sec); font-size: 13px;">
-        <div style="padding: 20px; border-radius: 18px; background: rgba(0,0,0,0.35); border: 1px solid var(--glass-border);">
-          <div style="font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 6px;">Полностью бесплатно</div>
-          <p style="margin-bottom: 12px;">Все функции графика и расчёта зарплаты доступны сразу без регистрации и подписок.</p>
-          <strong style="font-size: 20px; color: var(--green);">0 ₽ · Без подписок</strong>
+    <section class="section app-section" id="app">
+      <div class="app-showcase">
+        <div>
+          <h2>Мобильное приложение для Android</h2>
+          <p class="app-showcase-lead">
+            Версия «Сменщик» в RuStore работает полностью офлайн, открывается мгновенно и позволяет размечать месяцы смен в одно касание.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <span class="feature-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              </span>
+              <span>Работает без интернета, все графики хранятся в памяти телефона</span>
+            </li>
+            <li>
+              <span class="feature-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+              </span>
+              <span>Кисть смен — закрашивает любые дни одним касанием</span>
+            </li>
+            <li>
+              <span class="feature-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </span>
+              <span>Детальный прогноз аванса, ночных, переработок и праздничных ×2</span>
+            </li>
+            <li>
+              <span class="feature-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              </span>
+              <span>Экспорт табеля и резервная копия данных без регистрации</span>
+            </li>
+          </ul>
+          <a class="btn btn-lg btn-primary" href="https://www.rustore.ru/catalog/app/com.smena.shiftsalary" target="_blank" rel="noopener">
+            Скачать из RuStore бесплатно
+          </a>
+        </div>
+        <div class="showcase-visual">
+          <div class="mini-phone">
+            <img src="./screen-analytics.jpg" alt="Экран прогноза выплат в приложении Сменщик" />
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Слот РСЯ #2 -->
     <div class="ad-slot" id="yandex_rtb_R-A-0000000-2"></div>
 
-    <!-- FAQ -->
-    <section class="faq-section">
-      <h2>Частые вопросы о расчёте смен</h2>
+    <section class="section faq-section" id="faq">
+      <div class="section-head">
+        <div>
+          <h2>Частые вопросы о расчёте смен</h2>
+          <p>Правила учёта ночных, праздничных смен и экспорта</p>
+        </div>
+      </div>
       <div class="faq-list">
         <details class="faq-item">
           <summary>Как учитываются ночные часы по Трудовому кодексу РФ?</summary>
@@ -1039,21 +1732,28 @@
         </details>
         <details class="faq-item">
           <summary>Как поделиться графиком с напарником или близкими?</summary>
-          <p>Нажмите кнопку «Ссылка на график» вверху экрана. Полученную ссылку можно отправить в Telegram или WhatsApp — при открытии у человека сразу отобразится ваш цикл и дата старта смен.</p>
+          <p>Нажмите кнопку «Ссылка на график». Полученную ссылку можно отправить в Telegram или WhatsApp — при открытии у человека сразу отобразится ваш цикл и дата старта смен.</p>
         </details>
       </div>
     </section>
 
     <footer>
-      <div>© 2026 Сменщик. Учёт смен и зарплаты.</div>
-      <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+      <div>© 2026 Сменщик. Учёт смен и зарплаты</div>
+      <div class="footer-links">
+        <a href="./2-2.html">График 2/2</a>
+        <a href="./sutki-troe.html">Сутки 1/3</a>
+        <a href="./nochnye-smeny.html">Ночные ТК РФ</a>
         <a href="./privacy.html">Политика конфиденциальности</a>
         <a href="mailto:gallamov11072009@gmail.com">Поддержка</a>
+        <a href="https://www.rustore.ru/catalog/app/com.smena.shiftsalary" target="_blank" rel="noopener">RuStore</a>
       </div>
     </footer>
   </div>
 
-  <div class="toast" id="toast">Готово</div>
+  <div class="toast" id="toast">
+    <span class="dot" style="background: var(--positive)"></span>
+    <span id="toastText">Готово</span>
+  </div>
 
   <script>
     const MONTHS = [
@@ -1077,7 +1777,6 @@
       '15-15':   [...Array(15).fill('day'), ...Array(15).fill('off')]
     };
 
-    // Официальные праздничные дни РФ (ММ-ДД)
     const RU_HOLIDAYS = new Set([
       '01-01','01-02','01-03','01-04','01-05','01-06','01-07','01-08',
       '02-23','03-08','05-01','05-09','06-12','11-04'
@@ -1106,26 +1805,48 @@
       };
     }
 
-    // Загрузка состояния из localStorage + URL-параметров (если открыли чужую ссылку)
     const savedState = JSON.parse(localStorage.getItem('smena_web_state') || '{}');
     const urlParams = new URLSearchParams(window.location.search);
-    const hasSharedUrl = urlParams.has('p') && PATTERNS[urlParams.get('p')];
+    const paramP = urlParams.get('p');
+    const hasSharedUrl = Boolean(paramP && (PATTERNS[paramP] || paramP === 'custom'));
 
-    document.getElementById('pattern').value = hasSharedUrl ? urlParams.get('p') : (savedState.pattern || '2-2-day');
+    document.getElementById('pattern').value = hasSharedUrl ? paramP : (savedState.pattern || '2-2-day');
     document.getElementById('startDate').value = urlParams.get('s') || savedState.startDate || todayISO;
     document.getElementById('dayHours').value = urlParams.get('dh') || (savedState.dayHours !== undefined ? savedState.dayHours : 12);
     document.getElementById('nightShiftHours').value = savedState.nightShiftHours !== undefined ? savedState.nightShiftHours : 12;
+
+    const customParam = (urlParams.get('c') || '').split('-').map(Number);
+    document.getElementById('cDay').value = customParam.length === 4 ? customParam[0] : (savedState.cDay !== undefined ? savedState.cDay : 2);
+    document.getElementById('cNight').value = customParam.length === 4 ? customParam[1] : (savedState.cNight !== undefined ? savedState.cNight : 0);
+    document.getElementById('cFull').value = customParam.length === 4 ? customParam[2] : (savedState.cFull !== undefined ? savedState.cFull : 0);
+    document.getElementById('cOff').value = customParam.length === 4 ? customParam[3] : (savedState.cOff !== undefined ? savedState.cOff : 2);
+
     document.getElementById('payMode').value = savedState.payMode || 'hourly';
     document.getElementById('rate').value = savedState.rate !== undefined ? savedState.rate : 450;
     document.getElementById('nightBonus').value = savedState.nightBonus !== undefined ? savedState.nightBonus : 20;
     document.getElementById('bonus').value = savedState.bonus !== undefined ? savedState.bonus : 0;
     document.getElementById('penalty').value = savedState.penalty !== undefined ? savedState.penalty : 0;
     document.getElementById('normHours').value = savedState.normHours !== undefined ? savedState.normHours : 168;
+    document.getElementById('overtimeToggle').checked = savedState.overtimeToggle !== undefined ? savedState.overtimeToggle : false;
     document.getElementById('autoHolidays').checked = savedState.autoHolidays !== undefined ? savedState.autoHolidays : true;
     document.getElementById('netToggle').checked = savedState.netToggle !== undefined ? savedState.netToggle : true;
 
     let overrides = JSON.parse(localStorage.getItem('smena_web_overrides') || '{}');
     let holidayOverrides = JSON.parse(localStorage.getItem('smena_web_holidays') || '{}');
+
+    function getCustomSequence() {
+      const cd = Math.max(0, Math.min(15, Math.floor(Number(document.getElementById('cDay').value) || 0)));
+      const cn = Math.max(0, Math.min(15, Math.floor(Number(document.getElementById('cNight').value) || 0)));
+      const cf = Math.max(0, Math.min(15, Math.floor(Number(document.getElementById('cFull').value) || 0)));
+      const co = Math.max(0, Math.min(15, Math.floor(Number(document.getElementById('cOff').value) || 0)));
+      const seq = [
+        ...Array(cd).fill('day'),
+        ...Array(cn).fill('night'),
+        ...Array(cf).fill('full'),
+        ...Array(co).fill('off'),
+      ];
+      return seq.length ? seq : ['off'];
+    }
 
     function saveState() {
       const state = {
@@ -1133,12 +1854,17 @@
         startDate: document.getElementById('startDate').value,
         dayHours: Number(document.getElementById('dayHours').value) || 12,
         nightShiftHours: Number(document.getElementById('nightShiftHours').value) || 12,
+        cDay: Number(document.getElementById('cDay').value) || 0,
+        cNight: Number(document.getElementById('cNight').value) || 0,
+        cFull: Number(document.getElementById('cFull').value) || 0,
+        cOff: Number(document.getElementById('cOff').value) || 0,
         payMode: document.getElementById('payMode').value,
         rate: Number(document.getElementById('rate').value) || 0,
         nightBonus: Number(document.getElementById('nightBonus').value) || 0,
         bonus: Number(document.getElementById('bonus').value) || 0,
         penalty: Number(document.getElementById('penalty').value) || 0,
         normHours: Number(document.getElementById('normHours').value) || 168,
+        overtimeToggle: document.getElementById('overtimeToggle').checked,
         autoHolidays: document.getElementById('autoHolidays').checked,
         netToggle: document.getElementById('netToggle').checked,
       };
@@ -1164,14 +1890,14 @@
 
     function showToast(msg) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
+      document.getElementById('toastText').textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2500);
+      setTimeout(() => t.classList.remove('show'), 2400);
     }
 
     function createResolver() {
       const patKey = document.getElementById('pattern').value;
-      const seq = PATTERNS[patKey];
+      const seq = patKey === 'custom' ? getCustomSequence() : (PATTERNS[patKey] || PATTERNS['2-2-day']);
       const startISO = document.getElementById('startDate').value || todayISO;
       const startMs = patKey === '5-2' ? getMondayUTC(startISO) : parseUTC(startISO);
       const SHIFTS = getShiftConfig();
@@ -1179,6 +1905,7 @@
 
       return {
         patKey,
+        seq,
         getShift(y, m, d) {
           const iso = toISO(y, m, d);
           let type;
@@ -1209,8 +1936,7 @@
 
       if (today.work) {
         dot.style.background = today.color;
-        dot.style.boxShadow = `0 0 10px ${today.color}`;
-        statusEl.textContent = `Сегодня (${dateStr}): ${today.name} (${today.hours} ч${today.isHoliday ? ' · Праздник ×2' : ''})`;
+        statusEl.innerHTML = `<strong>Сегодня, ${dateStr}</strong> · ${today.name} (${today.hours} ч${today.isHoliday ? ' · ×2' : ''})`;
         let offIn = null;
         for (let step = 1; step <= 31; step++) {
           const nd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + step);
@@ -1219,13 +1945,10 @@
             break;
           }
         }
-        nextEl.textContent = offIn
-          ? `Ближайший выходной: ${offIn.getDate()} ${MONTHS_GEN[offIn.getMonth()]}`
-          : '';
+        nextEl.textContent = offIn ? `· Выходной ${offIn.getDate()} ${MONTHS_GEN[offIn.getMonth()]}` : '';
       } else {
-        dot.style.background = '#10B981';
-        dot.style.boxShadow = '0 0 10px rgba(16, 185, 129, 0.7)';
-        statusEl.textContent = `Сегодня (${dateStr}): Выходной`;
+        dot.style.background = '#4cc38a';
+        statusEl.innerHTML = `<strong>Сегодня, ${dateStr}</strong> · Выходной`;
         let nextWork = null;
         for (let step = 1; step <= 31; step++) {
           const nd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + step);
@@ -1236,54 +1959,52 @@
           }
         }
         nextEl.textContent = nextWork
-          ? `Следующая смена: ${nextWork.date.getDate()} ${MONTHS_GEN[nextWork.date.getMonth()]} (${nextWork.shift.name}, ${nextWork.shift.hours} ч)`
+          ? `· Следующая смена ${nextWork.date.getDate()} ${MONTHS_GEN[nextWork.date.getMonth()]}`
           : '';
       }
     }
 
-    function render() {
-      const resolver = createResolver();
-      document.getElementById('startDateWrap').style.display = resolver.patKey === '5-2' ? 'none' : 'block';
-      document.getElementById('monthTitle').textContent = `${MONTHS[viewMonth]} ${viewYear}`;
-      updateTodayBanner(resolver);
+    function getCalcOptions() {
+      return {
+        payMode: document.getElementById('payMode').value,
+        rate: Math.max(0, Number(document.getElementById('rate').value) || 0),
+        nightPct: Math.max(0, Number(document.getElementById('nightBonus').value) || 0) / 100,
+        bonus: Math.max(0, Number(document.getElementById('bonus').value) || 0),
+        penalty: Math.max(0, Number(document.getElementById('penalty').value) || 0),
+        normHours: Math.max(1, Number(document.getElementById('normHours').value) || 168),
+        overtimeEnabled: document.getElementById('overtimeToggle').checked,
+        isNet: document.getElementById('netToggle').checked,
+      };
+    }
 
-      const payMode = document.getElementById('payMode').value;
-      const rate = Math.max(0, Number(document.getElementById('rate').value) || 0);
-      const nightPct = Math.max(0, Number(document.getElementById('nightBonus').value) || 0) / 100;
-      const bonus = Math.max(0, Number(document.getElementById('bonus').value) || 0);
-      const penalty = Math.max(0, Number(document.getElementById('penalty').value) || 0);
-      const normHours = Math.max(1, Number(document.getElementById('normHours').value) || 168);
-      const isNet = document.getElementById('netToggle').checked;
-
-      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-      const firstDow = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7;
-
+    function computeMonthStats(y, m, resolver, opts) {
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
       let workDaysTotal = 0;
       for (let d = 1; d <= daysInMonth; d++) {
-        if (resolver.getShift(viewYear, viewMonth, d).work) workDaysTotal++;
+        if (resolver.getShift(y, m, d).work) workDaysTotal++;
       }
 
       let totalHours = 0, nightHoursTotal = 0, holidayDaysCount = 0;
       let baseRegular = 0, holidayExtraSum = 0, nightSum = 0, advGross = 0;
 
       for (let d = 1; d <= daysInMonth; d++) {
-        const sh = resolver.getShift(viewYear, viewMonth, d);
+        const sh = resolver.getShift(y, m, d);
         if (!sh.work) continue;
         totalHours += sh.hours;
         nightHoursTotal += sh.night;
 
-        let dayBase = 0, hourly = rate;
-        if (payMode === 'hourly') {
-          dayBase = sh.hours * rate;
-        } else if (payMode === 'per_shift') {
-          dayBase = rate;
-          hourly = sh.hours > 0 ? rate / sh.hours : 0;
+        let dayBase = 0, hourly = opts.rate;
+        if (opts.payMode === 'hourly') {
+          dayBase = sh.hours * opts.rate;
+        } else if (opts.payMode === 'per_shift') {
+          dayBase = opts.rate;
+          hourly = sh.hours > 0 ? opts.rate / sh.hours : 0;
         } else {
-          dayBase = workDaysTotal > 0 ? rate / workDaysTotal : 0;
+          dayBase = workDaysTotal > 0 ? opts.rate / workDaysTotal : 0;
           hourly = sh.hours > 0 ? dayBase / sh.hours : 0;
         }
 
-        const nBonus = sh.night * hourly * nightPct;
+        const nBonus = sh.night * hourly * opts.nightPct;
         const hExtra = sh.isHoliday ? dayBase : 0;
         if (sh.isHoliday) holidayDaysCount++;
 
@@ -1294,8 +2015,14 @@
         if (d <= 15) advGross += dayBase + hExtra + nBonus;
       }
 
-      const grossTotal = Math.max(0, baseRegular + holidayExtraSum + nightSum + bonus - penalty);
-      const taxRate = isNet ? 0.13 : 0;
+      const overtimeHours = Math.max(0, totalHours - opts.normHours);
+      const effectiveHourly = totalHours > 0 ? (baseRegular / totalHours) : 0;
+      const overtimeExtra = (opts.overtimeEnabled && overtimeHours > 0)
+        ? overtimeHours * effectiveHourly * 0.5
+        : 0;
+
+      const grossTotal = Math.max(0, baseRegular + holidayExtraSum + nightSum + overtimeExtra + opts.bonus - opts.penalty);
+      const taxRate = opts.isNet ? 0.13 : 0;
       const taxAmount = grossTotal * taxRate;
       const netTotal = grossTotal - taxAmount;
 
@@ -1303,45 +2030,134 @@
       const advRounded = Math.min(netRounded, Math.round(advGross * (1 - taxRate)));
       const restRounded = Math.max(0, netRounded - advRounded);
 
-      document.getElementById('salaryLabel').textContent = isNet
+      return {
+        daysInMonth,
+        workDaysTotal,
+        totalHours,
+        nightHoursTotal,
+        holidayDaysCount,
+        overtimeHours,
+        baseRegular,
+        holidayExtraSum,
+        nightSum,
+        overtimeExtra,
+        taxRate,
+        taxAmount,
+        netRounded,
+        advRounded,
+        restRounded,
+      };
+    }
+
+    const MONTHS_SHORT = ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+
+    function renderForecast(resolver, opts) {
+      const startBase = new Date(now.getFullYear(), now.getMonth(), 1);
+      const viewStart = new Date(viewYear, viewMonth, 1);
+      const diffMonths = (viewStart.getFullYear() - startBase.getFullYear()) * 12 + (viewStart.getMonth() - startBase.getMonth());
+      const anchorOffset = (diffMonths >= 0 && diffMonths < 6) ? 0 : diffMonths;
+
+      const items = [];
+      for (let i = 0; i < 6; i++) {
+        const dt = new Date(startBase.getFullYear(), startBase.getMonth() + anchorOffset + i, 1);
+        const st = computeMonthStats(dt.getFullYear(), dt.getMonth(), resolver, opts);
+        items.push({
+          year: dt.getFullYear(),
+          month: dt.getMonth(),
+          total: st.netRounded,
+          active: dt.getFullYear() === viewYear && dt.getMonth() === viewMonth,
+        });
+      }
+
+      const maxVal = Math.max(1, ...items.map(x => x.total));
+      const avgVal = items.reduce((a, b) => a + b.total, 0) / items.length;
+      document.getElementById('forecastAvg').textContent = fmtMoney(avgVal);
+      document.getElementById('forecastYear').textContent = fmtMoney(avgVal * 12);
+
+      const barsEl = document.getElementById('forecastBars');
+      const labelsEl = document.getElementById('forecastLabels');
+      const avgBottomPx = Math.round((avgVal / maxVal) * 116) + 10;
+
+      barsEl.innerHTML = `<div class="forecast-avg-line" style="bottom:${avgBottomPx}px"></div>` +
+        items.map((it) => {
+          const hPx = Math.max(14, Math.round((it.total / maxVal) * 116));
+          const shortMoney = it.total >= 1000 ? `${Math.round(it.total / 1000)}к` : `${it.total}`;
+          return `<button type="button" class="bar-col ${it.active ? 'active' : ''}" data-fy="${it.year}" data-fm="${it.month}" title="${MONTHS[it.month]} ${it.year}: ${fmtMoney(it.total)}">
+            <span class="bar-val">${shortMoney}</span>
+            <span class="bar-rect" style="height:${hPx}px"></span>
+          </button>`;
+        }).join('');
+
+      labelsEl.innerHTML = items.map((it) =>
+        `<span class="${it.active ? 'active' : ''}">${MONTHS_SHORT[it.month]}${it.year !== now.getFullYear() ? ' ’' + String(it.year).slice(-2) : ''}</span>`
+      ).join('');
+    }
+
+    function renderCustomPreview(seq) {
+      const box = document.getElementById('customCyclePreview');
+      const labels = { day: 'Д', night: 'Н', full: '24', off: 'В' };
+      box.innerHTML = seq.slice(0, 24).map(t =>
+        `<span class="cycle-pill ${t}">${labels[t] || 'В'}</span>`
+      ).join('') + (seq.length > 24 ? `<span class="cycle-pill">+${seq.length - 24}</span>` : '');
+    }
+
+    function render() {
+      const resolver = createResolver();
+      document.getElementById('startDateWrap').style.display = resolver.patKey === '5-2' ? 'none' : 'block';
+      document.getElementById('customCycleWrap').style.display = resolver.patKey === 'custom' ? 'block' : 'none';
+      if (resolver.patKey === 'custom') renderCustomPreview(resolver.seq);
+      document.getElementById('monthTitle').textContent = `${MONTHS[viewMonth]} ${viewYear}`;
+      updateTodayBanner(resolver);
+
+      const opts = getCalcOptions();
+      const stats = computeMonthStats(viewYear, viewMonth, resolver, opts);
+      const firstDow = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7;
+
+      document.getElementById('salaryLabel').textContent = opts.isNet
         ? 'Прогноз на руки (после НДФЛ 13%)'
         : 'Прогноз до вычета налога (Gross)';
-      document.getElementById('totalSalary').textContent = fmtMoney(netRounded);
-      document.getElementById('advancePay').textContent = fmtMoney(advRounded);
-      document.getElementById('finalPay').textContent = fmtMoney(restRounded);
-      document.getElementById('nightPay').textContent = fmtMoney((nightSum + holidayExtraSum) * (1 - taxRate));
-      document.getElementById('shiftsSummary').textContent = `${workDaysTotal} смен · ${totalHours} ч`;
+      document.getElementById('totalSalary').textContent = fmtMoney(stats.netRounded);
+      document.getElementById('advancePay').textContent = fmtMoney(stats.advRounded);
+      document.getElementById('finalPay').textContent = fmtMoney(stats.restRounded);
+      document.getElementById('nightPay').textContent = fmtMoney((stats.nightSum + stats.holidayExtraSum + stats.overtimeExtra) * (1 - stats.taxRate));
+      const avgPerShift = stats.workDaysTotal > 0 ? stats.netRounded / stats.workDaysTotal : 0;
+      document.getElementById('avgShiftPay').textContent = fmtMoney(avgPerShift);
+      document.getElementById('shiftsSummary').textContent = `${stats.workDaysTotal} смен · ${stats.totalHours} ч`;
 
-      const pct = Math.min(100, Math.round((totalHours / normHours) * 100));
-      const overtime = totalHours - normHours;
-      document.getElementById('normLabel').textContent = `Выработка: ${totalHours} / ${normHours} ч`;
+      const pct = Math.min(100, Math.round((stats.totalHours / opts.normHours) * 100));
+      const realPct = Math.round((stats.totalHours / opts.normHours) * 100);
+      const overtime = stats.totalHours - opts.normHours;
+      document.getElementById('normLabel').textContent = `Выработка: ${stats.totalHours} / ${opts.normHours} ч`;
       document.getElementById('overtimeLabel').textContent = overtime > 0
-        ? `${pct}% (+${overtime} ч переработки)`
-        : `${pct}%`;
+        ? `${realPct}% (+${overtime} ч)`
+        : `${realPct}%`;
       document.getElementById('progressFill').style.width = `${pct}%`;
 
       document.getElementById('breakdownRows').innerHTML = [
-        `<div class="breakdown-row"><span>База (${workDaysTotal} смен / ${totalHours} ч)</span><strong>${fmtMoney(baseRegular)}</strong></div>`,
-        `<div class="breakdown-row"><span>Ночные (${nightHoursTotal} ч × ${Math.round(nightPct*100)}%)</span><strong>+${fmtMoney(nightSum)}</strong></div>`,
-        `<div class="breakdown-row"><span>Праздничные ×2 (${holidayDaysCount} см.)</span><strong>+${fmtMoney(holidayExtraSum)}</strong></div>`,
-        bonus > 0 ? `<div class="breakdown-row"><span>Премия</span><strong>+${fmtMoney(bonus)}</strong></div>` : '',
-        penalty > 0 ? `<div class="breakdown-row"><span>Вычет / штраф</span><strong style="color:var(--red)">−${fmtMoney(penalty)}</strong></div>` : '',
-        isNet ? `<div class="breakdown-row"><span>НДФЛ (13%)</span><strong style="color:var(--red)">−${fmtMoney(taxAmount)}</strong></div>` : '',
-        `<div class="breakdown-row" style="border-top:1px solid var(--glass-border); padding-top:6px; margin-top:2px;"><span>Итого ${isNet ? 'на руки' : '(Gross)'}</span><strong style="color:var(--green)">${fmtMoney(netRounded)}</strong></div>`
+        `<div class="breakdown-row"><span>База (${stats.workDaysTotal} смен / ${stats.totalHours} ч)</span><strong>${fmtMoney(stats.baseRegular)}</strong></div>`,
+        `<div class="breakdown-row"><span>Ночные (${stats.nightHoursTotal} ч · +${Math.round(opts.nightPct*100)}%)</span><strong>+${fmtMoney(stats.nightSum)}</strong></div>`,
+        `<div class="breakdown-row"><span>Праздничные ×2 (${stats.holidayDaysCount} смен)</span><strong>+${fmtMoney(stats.holidayExtraSum)}</strong></div>`,
+        stats.overtimeExtra > 0 ? `<div class="breakdown-row"><span>Переработка (${stats.overtimeHours} ч · ×1.5)</span><strong>+${fmtMoney(stats.overtimeExtra)}</strong></div>` : '',
+        opts.bonus > 0 ? `<div class="breakdown-row"><span>Премия</span><strong>+${fmtMoney(opts.bonus)}</strong></div>` : '',
+        opts.penalty > 0 ? `<div class="breakdown-row"><span>Вычет</span><strong style="color:var(--negative)">−${fmtMoney(opts.penalty)}</strong></div>` : '',
+        opts.isNet ? `<div class="breakdown-row"><span>НДФЛ 13%</span><strong style="color:var(--negative)">−${fmtMoney(stats.taxAmount)}</strong></div>` : '',
+        `<div class="breakdown-row" style="border-top:1px solid var(--hairline); padding-top:8px; margin-top:4px;"><span>Итого ${opts.isNet ? 'на руки' : '(Gross)'}</span><strong style="color:var(--positive)">${fmtMoney(stats.netRounded)}</strong></div>`
       ].join('');
 
       lastReportText = [
-        `📊 Сменщик — ${MONTHS[viewMonth]} ${viewYear}`,
-        `Смен: ${workDaysTotal} · Часов: ${totalHours} (ночных: ${nightHoursTotal} ч, праздничных ×2: ${holidayDaysCount})`,
-        `Аванс (1–15): ${fmtMoney(advRounded)}`,
-        `Зарплата (16–31): ${fmtMoney(restRounded)}`,
-        `Ночные + праздничные: ${fmtMoney((nightSum + holidayExtraSum) * (1 - taxRate))}`,
-        `Итого ${isNet ? 'на руки' : '(Gross)'}: ${fmtMoney(netRounded)}`
+        `Сменщик — ${MONTHS[viewMonth]} ${viewYear}`,
+        `Смен: ${stats.workDaysTotal} · Часов: ${stats.totalHours} (ночных: ${stats.nightHoursTotal} ч, праздничных ×2: ${stats.holidayDaysCount})`,
+        `Аванс (1–15): ${fmtMoney(stats.advRounded)}`,
+        `Зарплата (16–31): ${fmtMoney(stats.restRounded)}`,
+        `Доплаты (ночные, ×2, перераб.): ${fmtMoney((stats.nightSum + stats.holidayExtraSum + stats.overtimeExtra) * (1 - stats.taxRate))}`,
+        `Итого ${opts.isNet ? 'на руки' : '(Gross)'}: ${fmtMoney(stats.netRounded)}`
       ].join('\n');
+
+      renderForecast(resolver, opts);
 
       const grid = document.getElementById('daysGrid');
       grid.innerHTML = '';
-      const totalCells = Math.ceil((firstDow + daysInMonth) / 7) * 7;
+      const totalCells = Math.ceil((firstDow + stats.daysInMonth) / 7) * 7;
 
       for (let i = 0; i < totalCells; i++) {
         const dt = new Date(viewYear, viewMonth, 1 - firstDow + i);
@@ -1385,6 +2201,46 @@
       }
     }
 
+    // Переключение экранов телефона в Hero
+    document.getElementById('screenTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.screen-tab');
+      if (!btn) return;
+      const target = btn.dataset.target;
+      document.querySelectorAll('.screen-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#phoneScreen img').forEach(img => {
+        img.classList.toggle('active', img.dataset.screen === target);
+      });
+      document.getElementById('screenCaption').textContent = btn.dataset.caption || '';
+    });
+
+    // Быстрые чипы часов и ставки
+    document.addEventListener('click', (e) => {
+      const chip = e.target.closest('.quick-chip');
+      if (!chip) return;
+      const input = document.getElementById(chip.dataset.fillTarget);
+      if (!input) return;
+      input.value = chip.dataset.fillVal;
+      saveState();
+      render();
+    });
+
+    // Клик по столбцам 6-месячного прогноза
+    document.getElementById('forecastBars').addEventListener('click', (e) => {
+      const bar = e.target.closest('.bar-col');
+      if (!bar) return;
+      viewYear = Number(bar.dataset.fy);
+      viewMonth = Number(bar.dataset.fm);
+      render();
+    });
+
+    // Горячие клавиши: стрелки влево/вправо меняют месяц
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (e.key === 'ArrowLeft') { viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } render(); }
+      if (e.key === 'ArrowRight') { viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } render(); }
+    });
+
     document.getElementById('brushBar').addEventListener('click', (e) => {
       const btn = e.target.closest('.brush-chip');
       if (!btn) return;
@@ -1399,12 +2255,12 @@
         document.getElementById('dayHours').value = card.dataset.dh;
         saveState();
         render();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
         showToast('График применён');
       });
     });
 
-    ['pattern','startDate','dayHours','nightShiftHours','payMode','rate','nightBonus','bonus','penalty','normHours','autoHolidays','netToggle'].forEach(id => {
+    ['pattern','startDate','dayHours','nightShiftHours','cDay','cNight','cFull','cOff','payMode','rate','nightBonus','bonus','penalty','normHours','overtimeToggle','autoHolidays','netToggle'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => { saveState(); render(); });
       document.getElementById(id).addEventListener('change', () => { saveState(); render(); });
     });
@@ -1433,11 +2289,20 @@
     };
 
     document.getElementById('shareLinkBtn').onclick = async () => {
+      const pat = document.getElementById('pattern').value;
       const params = new URLSearchParams({
-        p: document.getElementById('pattern').value,
+        p: pat,
         s: document.getElementById('startDate').value,
         dh: document.getElementById('dayHours').value
       });
+      if (pat === 'custom') {
+        params.set('c', [
+          document.getElementById('cDay').value || 0,
+          document.getElementById('cNight').value || 0,
+          document.getElementById('cFull').value || 0,
+          document.getElementById('cOff').value || 0
+        ].join('-'));
+      }
       const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
       try {
         await navigator.clipboard.writeText(url);
