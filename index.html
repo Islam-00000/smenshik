@@ -45,6 +45,19 @@
         "description": "Онлайн-календарь сменных графиков (2/2, 3/3, 4/2, 5/2, 1/3, 1/2, 15/15) и калькулятор заработной платы с учётом ночных часов, праздничных ×2, премий, вычетов, аванса, НДФЛ и экспортом в .ics календарь."
       },
       {
+        "@type": "MobileApplication",
+        "name": "Сменщик: График и Зарплата",
+        "operatingSystem": "Android 7.0+",
+        "applicationCategory": "FinanceApplication",
+        "installUrl": "https://www.rustore.ru/catalog/app/com.smena.shiftsalary",
+        "downloadUrl": "https://www.rustore.ru/catalog/app/com.smena.shiftsalary",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "RUB"
+        }
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -1046,6 +1059,16 @@
       background: var(--full-dim);
       border-color: var(--full-border);
     }
+    .day-cell.both-off {
+      background: rgba(76, 195, 138, 0.09);
+      border-color: rgba(76, 195, 138, 0.45);
+    }
+    .shared-tag {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--positive);
+    }
     .day-num {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
@@ -1182,6 +1205,58 @@
       width: 100%;
       display: block;
       border-radius: 14px;
+    }
+    .app-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: rgba(76, 195, 138, 0.1);
+      border: 1px solid rgba(76, 195, 138, 0.3);
+      color: var(--positive);
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .app-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .qr-download-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px 8px 8px;
+      border-radius: 12px;
+      background: var(--surface-raised);
+      border: 1px solid var(--hairline-strong);
+    }
+    .qr-img {
+      width: 76px;
+      height: 76px;
+      border-radius: 8px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .qr-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-width: 155px;
+    }
+    .qr-meta strong {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .qr-meta span {
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--text-muted);
     }
 
     /* Слот РСЯ (скрыт до подключения домена и модерации) */
@@ -1497,8 +1572,16 @@
 
           <div class="field">
             <label for="normHours">Норма часов в месяце</label>
-            <input type="number" id="normHours" value="168" min="40" max="300" step="1" />
+            <input type="number" id="normHours" value="159" min="40" max="300" step="1" />
           </div>
+
+          <label class="toggle-row">
+            <span>Авто-норма РФ (2026–2027)</span>
+            <span class="switch-wrap">
+              <input type="checkbox" id="autoNormToggle" checked />
+              <span class="switch-track"></span>
+            </span>
+          </label>
 
           <label class="toggle-row">
             <span>Считать переработку ×1.5 сверх нормы</span>
@@ -1523,6 +1606,38 @@
               <span class="switch-track"></span>
             </span>
           </label>
+
+          <div class="group-divider"></div>
+          <div class="group-label">Общие выходные (2-й график)</div>
+
+          <label class="toggle-row" style="margin-top: 0;">
+            <span>Сравнить со 2-м графиком</span>
+            <span class="switch-wrap">
+              <input type="checkbox" id="partnerToggle" />
+              <span class="switch-track"></span>
+            </span>
+          </label>
+
+          <div class="custom-cycle-box" id="partnerWrap" style="display: none; margin-top: 10px; margin-bottom: 0;">
+            <div class="field">
+              <label for="partnerPattern">График партнёра / напарника</label>
+              <select id="partnerPattern">
+                <option value="5-2">Пятидневка 5 / 2 (Пн–Пт)</option>
+                <option value="2-2-day">2 / 2 (Дневные смены)</option>
+                <option value="2-2-dn">2 / 2 (День · Ночь · 2 вых)</option>
+                <option value="4-dn">День / Ночь / 48</option>
+                <option value="3-3-day">3 / 3 (Дневные смены)</option>
+                <option value="4-2-day">4 / 2 (Дневные смены)</option>
+                <option value="1-3">Сутки через трое (1 / 3)</option>
+                <option value="1-2">Сутки через двое (1 / 2)</option>
+                <option value="15-15">Вахта 15 / 15</option>
+              </select>
+            </div>
+            <div class="field" id="partnerStartWrap" style="display: none;">
+              <label for="partnerStart">Первый рабочий день 2-го графика</label>
+              <input type="date" id="partnerStart" />
+            </div>
+          </div>
         </aside>
 
         <!-- Правая колонка -->
@@ -1613,6 +1728,7 @@
               <div class="legend-item"><span class="dot" style="background: var(--night)"></span> Ночная (8ч ТК РФ)</div>
               <div class="legend-item"><span class="dot" style="background: var(--full)"></span> Сутки 24ч / ручная правка</div>
               <div class="legend-item"><span class="mono" style="color: var(--negative); font-weight: 500;">×2</span> Праздничная смена</div>
+              <div class="legend-item" id="sharedLegendItem" style="display: none;"><span class="dot" style="background: var(--positive)"></span> <span id="sharedCountText">Общие выходные: 0</span></div>
             </div>
           </div>
 
@@ -1666,9 +1782,13 @@
     <section class="section app-section" id="app">
       <div class="app-showcase">
         <div>
+          <div class="app-status-pill">
+            <span class="dot" style="background: var(--positive)"></span>
+            <span>Вышло в RuStore</span>
+          </div>
           <h2>Мобильное приложение для Android</h2>
           <p class="app-showcase-lead">
-            Версия «Сменщик» в RuStore работает полностью офлайн, открывается мгновенно и позволяет размечать месяцы смен в одно касание.
+            Приложение «Сменщик» уже доступно в RuStore — работает полностью офлайн, открывается мгновенно и позволяет размечать месяцы смен в одно касание.
           </p>
           <ul class="feature-list">
             <li>
@@ -1696,9 +1816,18 @@
               <span>Экспорт табеля и резервная копия данных без регистрации</span>
             </li>
           </ul>
-          <a class="btn btn-lg btn-primary" href="https://www.rustore.ru/catalog/app/com.smena.shiftsalary" target="_blank" rel="noopener">
-            Скачать из RuStore бесплатно
-          </a>
+          <div class="app-cta-row">
+            <a class="btn btn-lg btn-primary" href="https://www.rustore.ru/catalog/app/com.smena.shiftsalary" target="_blank" rel="noopener">
+              Скачать из RuStore бесплатно
+            </a>
+            <div class="qr-download-card">
+              <img class="qr-img" src="./rustore-qr.svg" alt="QR-код для скачивания Сменщик в RuStore" width="76" height="76" />
+              <div class="qr-meta">
+                <strong>QR для телефона</strong>
+                <span>Наведите камеру — откроется RuStore</span>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="showcase-visual">
           <div class="mini-phone">
@@ -1743,6 +1872,7 @@
         <a href="./2-2.html">График 2/2</a>
         <a href="./sutki-troe.html">Сутки 1/3</a>
         <a href="./nochnye-smeny.html">Ночные ТК РФ</a>
+        <a href="./kalendar-norma.html">Норма часов 2026–2027</a>
         <a href="./privacy.html">Политика конфиденциальности</a>
         <a href="mailto:gallamov11072009@gmail.com">Поддержка</a>
         <a href="https://www.rustore.ru/catalog/app/com.smena.shiftsalary" target="_blank" rel="noopener">RuStore</a>
@@ -1781,6 +1911,25 @@
       '01-01','01-02','01-03','01-04','01-05','01-06','01-07','01-08',
       '02-23','03-08','05-01','05-09','06-12','11-04'
     ]);
+
+    // Официальная норма часов при 40-часовой неделе (Производственный календарь РФ)
+    const RU_NORM_HOURS = {
+      2026: [120, 152, 168, 175, 151, 167, 184, 168, 176, 176, 159, 176],
+      2027: [120, 151, 176, 175, 152, 167, 176, 176, 176, 168, 159, 176]
+    };
+
+    function getMonthNorm(y, m, opts) {
+      if (opts && opts.autoNorm && RU_NORM_HOURS[y]) {
+        return RU_NORM_HOURS[y][m];
+      }
+      return (opts && opts.normHours) ? opts.normHours : 168;
+    }
+
+    function getPatternShiftType(y, m, d, startMs, seq) {
+      const diff = Math.round((Date.UTC(y, m, d) - startMs) / 86400000);
+      const idx = ((diff % seq.length) + seq.length) % seq.length;
+      return seq[idx];
+    }
 
     const OVERRIDE_CYCLE = [null, 'day', 'night', 'full', 'off'];
 
@@ -1826,10 +1975,15 @@
     document.getElementById('nightBonus').value = savedState.nightBonus !== undefined ? savedState.nightBonus : 20;
     document.getElementById('bonus').value = savedState.bonus !== undefined ? savedState.bonus : 0;
     document.getElementById('penalty').value = savedState.penalty !== undefined ? savedState.penalty : 0;
-    document.getElementById('normHours').value = savedState.normHours !== undefined ? savedState.normHours : 168;
+    const defaultNorm = RU_NORM_HOURS[now.getFullYear()] ? RU_NORM_HOURS[now.getFullYear()][now.getMonth()] : 168;
+    document.getElementById('autoNormToggle').checked = savedState.autoNormToggle !== undefined ? savedState.autoNormToggle : true;
+    document.getElementById('normHours').value = savedState.normHours !== undefined ? savedState.normHours : defaultNorm;
     document.getElementById('overtimeToggle').checked = savedState.overtimeToggle !== undefined ? savedState.overtimeToggle : false;
     document.getElementById('autoHolidays').checked = savedState.autoHolidays !== undefined ? savedState.autoHolidays : true;
     document.getElementById('netToggle').checked = savedState.netToggle !== undefined ? savedState.netToggle : true;
+    document.getElementById('partnerToggle').checked = Boolean(savedState.partnerToggle);
+    document.getElementById('partnerPattern').value = savedState.partnerPattern || '5-2';
+    document.getElementById('partnerStart').value = savedState.partnerStart || todayISO;
 
     let overrides = JSON.parse(localStorage.getItem('smena_web_overrides') || '{}');
     let holidayOverrides = JSON.parse(localStorage.getItem('smena_web_holidays') || '{}');
@@ -1863,10 +2017,14 @@
         nightBonus: Number(document.getElementById('nightBonus').value) || 0,
         bonus: Number(document.getElementById('bonus').value) || 0,
         penalty: Number(document.getElementById('penalty').value) || 0,
+        autoNormToggle: document.getElementById('autoNormToggle').checked,
         normHours: Number(document.getElementById('normHours').value) || 168,
         overtimeToggle: document.getElementById('overtimeToggle').checked,
         autoHolidays: document.getElementById('autoHolidays').checked,
         netToggle: document.getElementById('netToggle').checked,
+        partnerToggle: document.getElementById('partnerToggle').checked,
+        partnerPattern: document.getElementById('partnerPattern').value,
+        partnerStart: document.getElementById('partnerStart').value,
       };
       localStorage.setItem('smena_web_state', JSON.stringify(state));
     }
@@ -1912,9 +2070,7 @@
           if (overrides[iso] && SHIFTS[overrides[iso]]) {
             type = overrides[iso];
           } else {
-            const diff = Math.round((Date.UTC(y, m, d) - startMs) / 86400000);
-            const idx = ((diff % seq.length) + seq.length) % seq.length;
-            type = seq[idx];
+            type = getPatternShiftType(y, m, d, startMs, seq);
           }
           const sh = SHIFTS[type];
           const mmdd = iso.slice(5);
@@ -1923,6 +2079,25 @@
             holidayOverrides[iso] !== undefined ? Boolean(holidayOverrides[iso]) : isAutoHoliday
           );
           return { ...sh, type, isHoliday, iso };
+        }
+      };
+    }
+
+    function createPartnerResolver() {
+      const enabled = document.getElementById('partnerToggle').checked;
+      const patKey = document.getElementById('partnerPattern').value;
+      const seq = PATTERNS[patKey] || PATTERNS['5-2'];
+      const startISO = document.getElementById('partnerStart').value || todayISO;
+      const startMs = patKey === '5-2' ? getMondayUTC(startISO) : parseUTC(startISO);
+      const SHIFTS = getShiftConfig();
+
+      return {
+        enabled,
+        patKey,
+        isWork(y, m, d) {
+          if (!enabled) return true;
+          const type = getPatternShiftType(y, m, d, startMs, seq);
+          return Boolean(SHIFTS[type].work);
         }
       };
     }
@@ -1971,6 +2146,7 @@
         nightPct: Math.max(0, Number(document.getElementById('nightBonus').value) || 0) / 100,
         bonus: Math.max(0, Number(document.getElementById('bonus').value) || 0),
         penalty: Math.max(0, Number(document.getElementById('penalty').value) || 0),
+        autoNorm: document.getElementById('autoNormToggle').checked,
         normHours: Math.max(1, Number(document.getElementById('normHours').value) || 168),
         overtimeEnabled: document.getElementById('overtimeToggle').checked,
         isNet: document.getElementById('netToggle').checked,
@@ -2015,7 +2191,8 @@
         if (d <= 15) advGross += dayBase + hExtra + nBonus;
       }
 
-      const overtimeHours = Math.max(0, totalHours - opts.normHours);
+      const monthNorm = getMonthNorm(y, m, opts);
+      const overtimeHours = Math.max(0, totalHours - monthNorm);
       const effectiveHourly = totalHours > 0 ? (baseRegular / totalHours) : 0;
       const overtimeExtra = (opts.overtimeEnabled && overtimeHours > 0)
         ? overtimeHours * effectiveHourly * 0.5
@@ -2032,6 +2209,7 @@
 
       return {
         daysInMonth,
+        monthNorm,
         workDaysTotal,
         totalHours,
         nightHoursTotal,
@@ -2103,14 +2281,20 @@
 
     function render() {
       const resolver = createResolver();
+      const partner = createPartnerResolver();
       document.getElementById('startDateWrap').style.display = resolver.patKey === '5-2' ? 'none' : 'block';
       document.getElementById('customCycleWrap').style.display = resolver.patKey === 'custom' ? 'block' : 'none';
+      document.getElementById('partnerWrap').style.display = partner.enabled ? 'block' : 'none';
+      document.getElementById('partnerStartWrap').style.display = partner.patKey === '5-2' ? 'none' : 'block';
       if (resolver.patKey === 'custom') renderCustomPreview(resolver.seq);
       document.getElementById('monthTitle').textContent = `${MONTHS[viewMonth]} ${viewYear}`;
       updateTodayBanner(resolver);
 
       const opts = getCalcOptions();
       const stats = computeMonthStats(viewYear, viewMonth, resolver, opts);
+      if (opts.autoNorm && RU_NORM_HOURS[viewYear]) {
+        document.getElementById('normHours').value = stats.monthNorm;
+      }
       const firstDow = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7;
 
       document.getElementById('salaryLabel').textContent = opts.isNet
@@ -2124,10 +2308,10 @@
       document.getElementById('avgShiftPay').textContent = fmtMoney(avgPerShift);
       document.getElementById('shiftsSummary').textContent = `${stats.workDaysTotal} смен · ${stats.totalHours} ч`;
 
-      const pct = Math.min(100, Math.round((stats.totalHours / opts.normHours) * 100));
-      const realPct = Math.round((stats.totalHours / opts.normHours) * 100);
-      const overtime = stats.totalHours - opts.normHours;
-      document.getElementById('normLabel').textContent = `Выработка: ${stats.totalHours} / ${opts.normHours} ч`;
+      const pct = Math.min(100, Math.round((stats.totalHours / stats.monthNorm) * 100));
+      const realPct = Math.round((stats.totalHours / stats.monthNorm) * 100);
+      const overtime = stats.totalHours - stats.monthNorm;
+      document.getElementById('normLabel').textContent = `Выработка: ${stats.totalHours} / ${stats.monthNorm} ч`;
       document.getElementById('overtimeLabel').textContent = overtime > 0
         ? `${realPct}% (+${overtime} ч)`
         : `${realPct}%`;
@@ -2158,6 +2342,7 @@
       const grid = document.getElementById('daysGrid');
       grid.innerHTML = '';
       const totalCells = Math.ceil((firstDow + stats.daysInMonth) / 7) * 7;
+      let sharedOffCount = 0;
 
       for (let i = 0; i < totalCells; i++) {
         const dt = new Date(viewYear, viewMonth, 1 - firstDow + i);
@@ -2165,11 +2350,14 @@
         const isCurr = m === viewMonth;
         const sh = resolver.getShift(y, m, d);
         const hasCustomOverride = Boolean(overrides[sh.iso] || holidayOverrides[sh.iso] !== undefined);
+        const partnerOff = partner.enabled && !partner.isWork(y, m, d);
+        const isBothOff = partnerOff && !sh.work;
+        if (isCurr && isBothOff) sharedOffCount++;
 
         const el = document.createElement('div');
-        el.className = `day-cell ${sh.cls} ${!isCurr ? 'muted' : ''} ${sh.iso === todayISO ? 'today' : ''} ${hasCustomOverride ? 'has-override' : ''}`;
+        el.className = `day-cell ${sh.cls} ${!isCurr ? 'muted' : ''} ${sh.iso === todayISO ? 'today' : ''} ${hasCustomOverride ? 'has-override' : ''} ${isBothOff ? 'both-off' : ''}`;
         el.innerHTML =
-          (sh.isHoliday ? `<span class="holiday-tag">×2</span>` : '') +
+          (sh.isHoliday ? `<span class="holiday-tag">×2</span>` : (isBothOff ? `<span class="shared-tag">Общ</span>` : '')) +
           `<div class="day-num">${d}</div>` +
           (sh.work ? `<div class="day-meta" style="color:${sh.color}">${sh.label}</div>` : '');
 
@@ -2199,6 +2387,10 @@
 
         grid.appendChild(el);
       }
+
+      const sharedLegend = document.getElementById('sharedLegendItem');
+      sharedLegend.style.display = partner.enabled ? '' : 'none';
+      document.getElementById('sharedCountText').textContent = `Общие выходные: ${sharedOffCount}`;
     }
 
     // Переключение экранов телефона в Hero
@@ -2260,7 +2452,11 @@
       });
     });
 
-    ['pattern','startDate','dayHours','nightShiftHours','cDay','cNight','cFull','cOff','payMode','rate','nightBonus','bonus','penalty','normHours','overtimeToggle','autoHolidays','netToggle'].forEach(id => {
+    document.getElementById('normHours').addEventListener('input', () => {
+      document.getElementById('autoNormToggle').checked = false;
+    });
+
+    ['pattern','startDate','dayHours','nightShiftHours','cDay','cNight','cFull','cOff','payMode','rate','nightBonus','bonus','penalty','autoNormToggle','normHours','overtimeToggle','autoHolidays','netToggle','partnerToggle','partnerPattern','partnerStart'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => { saveState(); render(); });
       document.getElementById(id).addEventListener('change', () => { saveState(); render(); });
     });
