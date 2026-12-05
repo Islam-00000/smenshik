@@ -7,12 +7,13 @@
   <meta name="description" content="Онлайн-календарь смен (2/2, 3/3, 4/2, 5/2, сутки через трое, день/ночь, вахта 15/15) и точный расчёт зарплаты с ночными и праздничными ×2 по ТК РФ, НДФЛ и авансом." />
   <meta name="keywords" content="график смен, калькулятор зарплаты, 2 через 2, 3 через 3, 5/2, сутки через трое, день ночь 48, ночные часы ТК РФ, праздничные х2, расчёт аванса, сменщик" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0b0d14" />
+  <meta name="theme-color" content="#05070B" />
   <!-- После регистрации в Яндекс Вебмастере и Google Search Console вставьте мета-теги подтверждения ниже -->
   <!-- <meta name="yandex-verification" content="ВАШ_КОД" /> -->
   <!-- <meta name="google-site-verification" content="ВАШ_КОД" /> -->
   <link rel="canonical" href="https://islam-00000.github.io/smenshik/" />
-  <link rel="icon" href="./favicon.png" type="image/png" />
+  <link rel="icon" href="./favicon.png?v=4" type="image/png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -106,37 +107,44 @@
 
   <style>
     :root {
-      --bg-deep: #07080d;
-      --bg: #0b0d14;
-      --surface: #11141c;
-      --surface-raised: #1a1e28;
-      --surface-hover: #212634;
-      --hairline: rgba(238, 240, 245, 0.08);
-      --hairline-strong: rgba(238, 240, 245, 0.16);
-      --text: #eef0f5;
-      --text-sec: #a3a9b8;
-      --text-muted: #7a8296;
-      --accent: #38bdf8;
-      --accent-dim: rgba(56, 189, 248, 0.12);
-      --accent-border: rgba(56, 189, 248, 0.34);
-      --night: #a78bfa;
-      --night-dim: rgba(167, 139, 250, 0.12);
-      --night-border: rgba(167, 139, 250, 0.34);
-      --full: #fbbf24;
-      --full-dim: rgba(251, 191, 36, 0.12);
-      --full-border: rgba(251, 191, 36, 0.34);
-      --positive: #4cc38a;
-      --negative: #e5484d;
+      --bg-deep: #05070B;
+      --bg: #05070B;
+      --surface: rgba(255, 255, 255, 0.042);
+      --surface-raised: rgba(255, 255, 255, 0.068);
+      --surface-hover: rgba(255, 255, 255, 0.105);
+      --glass-top: rgba(255, 255, 255, 0.18);
+      --hairline: rgba(255, 255, 255, 0.085);
+      --hairline-strong: rgba(255, 255, 255, 0.17);
+      --text: #F8FAFC;
+      --text-sec: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #38BDF8;
+      --accent-dim: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.38);
+      --night: #A78BFA;
+      --night-dim: rgba(167, 139, 250, 0.14);
+      --night-border: rgba(167, 139, 250, 0.38);
+      --full: #FBBF24;
+      --full-dim: rgba(251, 191, 36, 0.14);
+      --full-border: rgba(251, 191, 36, 0.38);
+      --positive: #34D399;
+      --negative: #F87171;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --font-sans: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --hero-rx: 0deg;
+      --hero-ry: 0deg;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: clip; }
+    html { scroll-behavior: smooth; overflow-x: clip; background: var(--bg); }
     body {
       font-family: var(--font-sans);
-      background: var(--bg);
+      background:
+        radial-gradient(760px 560px at 78% 6%, rgba(56, 189, 248, 0.115), transparent 72%),
+        radial-gradient(640px 540px at 14% 40%, rgba(139, 92, 246, 0.09), transparent 72%),
+        radial-gradient(640px 500px at 75% 84%, rgba(52, 211, 153, 0.07), transparent 72%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
@@ -151,7 +159,7 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 24px 80px;
     }
@@ -159,28 +167,29 @@
       .container { padding: 0 16px 64px; }
     }
 
-    /* Навигация */
+    /* Навигация: плавающее тёмное стекло */
     .topbar-wrap {
       border-bottom: 1px solid var(--hairline);
-      background: rgba(11, 13, 20, 0.92);
+      background: rgba(5, 7, 11, 0.72);
       position: sticky;
       top: 0;
-      z-index: 40;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      z-index: 60;
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04);
     }
     .topbar {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 24px;
-      height: 60px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
     @media (max-width: 640px) {
-      .topbar { padding: 0 16px; }
+      .topbar { padding: 0 16px; height: 58px; }
     }
     .brand {
       display: inline-flex;
@@ -188,30 +197,38 @@
       gap: 10px;
       font-size: 17px;
       font-weight: 500;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       color: var(--text);
       text-decoration: none;
     }
     .brand img {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      border: 1px solid var(--hairline);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.038);
+      border: 1px solid var(--hairline);
+      border-top-color: var(--glass-top);
     }
     .nav-links a {
       color: var(--text-sec);
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 400;
-      transition: color 140ms var(--ease);
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: color 140ms var(--ease), background-color 140ms var(--ease);
     }
-    .nav-links a:hover { color: var(--text); }
-    @media (max-width: 720px) {
+    .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+    @media (max-width: 780px) {
       .nav-links { display: none; }
     }
 
@@ -223,7 +240,7 @@
       gap: 8px;
       height: 36px;
       padding: 0 16px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-family: var(--font-sans);
       font-size: 13.5px;
       font-weight: 500;
@@ -235,66 +252,107 @@
     }
     .btn:active { transform: scale(0.98); }
     .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .btn-lg { height: 44px; padding: 0 20px; font-size: 14px; }
+    .btn-lg { height: 46px; padding: 0 22px; font-size: 14.5px; border-radius: 12px; }
     .btn-primary {
       background: var(--text);
-      color: var(--bg-deep);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      color: #05070B;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 24px -8px rgba(0, 0, 0, 0.7);
     }
     .btn-primary:hover { background: #ffffff; }
     .btn-secondary {
-      background: var(--surface-raised);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.032) 100%);
       color: var(--text);
       border-color: var(--hairline);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-top-color: var(--glass-top);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
-    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--hairline-strong); }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--hairline-strong); }
 
-    /* Hero: асимметричный split с реальным интерфейсом приложения */
+    /* =====================================================================
+       HERO STAGE: 3D глубина, монументальная фоновая типографика и живой телефон
+       ===================================================================== */
     @keyframes fadeRise {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 48px;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 44px;
       align-items: center;
-      padding: 56px 0 64px;
+      padding: 52px 0 64px;
       border-bottom: 1px solid var(--hairline);
-      animation: fadeRise 380ms var(--ease) both;
+      animation: fadeRise 420ms var(--ease) both;
       position: relative;
+      min-height: calc(100vh - 72px);
+      min-height: clamp(580px, calc(100vh - 72px), 780px);
     }
     .hero::before {
       content: "";
       position: absolute;
       inset: 0 -24px;
       background-image:
-        linear-gradient(to right, rgba(238, 240, 245, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(238, 240, 245, 0.03) 1px, transparent 1px);
+        linear-gradient(to right, rgba(248, 250, 252, 0.024) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(248, 250, 252, 0.024) 1px, transparent 1px);
       background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse 72% 76% at 50% 45%, #000 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 45%, #000 30%, transparent 100%);
+      mask-image: radial-gradient(ellipse 78% 80% at 62% 48%, #000 22%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 78% 80% at 62% 48%, #000 22%, transparent 100%);
       pointer-events: none;
-      z-index: -1;
+      z-index: 0;
     }
-    .hero > * { min-width: 0; }
-    @media (max-width: 900px) {
+    .hero > :not(.hero-backdrop-type) { min-width: 0; position: relative; z-index: 2; }
+    .hero-backdrop-type {
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-54%);
+      font-size: clamp(92px, 14vw, 178px);
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      line-height: 0.9;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(248, 250, 252, 0.055);
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.045) 0%, rgba(56, 189, 248, 0.015) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      text-align: right;
+      white-space: nowrap;
+    }
+    @media (max-width: 960px) {
       .hero {
         grid-template-columns: minmax(0, 1fr);
         gap: 36px;
         padding: 32px 0 48px;
+        min-height: auto;
+      }
+      .hero-backdrop-type {
+        top: auto;
+        bottom: 120px;
+        right: 50%;
+        transform: translateX(50%);
+        font-size: clamp(44px, 14vw, 84px);
+        max-width: 100%;
+        overflow: hidden;
+        text-align: center;
       }
     }
+
     .status-line {
       display: inline-flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px 8px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: var(--surface);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.025) 100%);
       border: 1px solid var(--hairline);
+      border-top-color: var(--glass-top);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       font-size: 12.5px;
       line-height: 1.4;
       color: var(--text-sec);
@@ -311,20 +369,20 @@
     .status-line strong { color: var(--text); font-weight: 500; }
 
     .hero h1 {
-      font-size: clamp(27px, 4.4vw, 48px);
+      font-size: clamp(29px, 4.5vw, 52px);
       font-weight: 500;
-      line-height: 1.1;
-      letter-spacing: -0.025em;
+      line-height: 1.08;
+      letter-spacing: -0.028em;
       color: var(--text);
       margin-bottom: 16px;
       overflow-wrap: break-word;
     }
     .hero-sub {
-      font-size: 17px;
-      line-height: 1.55;
+      font-size: 16.5px;
+      line-height: 1.56;
       color: var(--text-sec);
       max-width: 34rem;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
     .hero-cta {
       display: flex;
@@ -336,75 +394,192 @@
     .hero-meta {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
       color: var(--text-muted);
       font-size: 13px;
+      margin-bottom: 28px;
     }
     .hero-meta span {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+    }
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 480px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+    }
+    @media (max-width: 520px) {
+      .hero-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    }
+    .hero-kpi strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+    .hero-kpi span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.3;
     }
 
-    /* Устройство с реальными скриншотами приложения */
+    /* Устройство с реальными скриншотами и стеклянными плашками */
     .device-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-    }
-    .phone-frame {
-      width: 288px;
-      background: linear-gradient(180deg, #1b202c 0%, #0b0d14 100%);
-      border-radius: 32px;
-      padding: 10px;
-      border: 1px solid var(--hairline-strong);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        0 28px 64px rgba(0, 0, 0, 0.65);
+      gap: 14px;
       position: relative;
+      perspective: 1200px;
+    }
+    .phone-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+    .phone-halo {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.20) 0%, rgba(167, 139, 250, 0.08) 45%, transparent 72%);
+      filter: blur(24px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glass-float {
+      position: absolute;
+      z-index: 4;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(22, 28, 42, 0.86) 0%, rgba(10, 14, 24, 0.82) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top-color: rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.78);
+      pointer-events: none;
+    }
+    .glass-float span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-sec);
+      margin-bottom: 2px;
+    }
+    .glass-float strong {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .glass-float.float-top { left: -74px; top: 96px; }
+    .glass-float.float-bot { right: -58px; bottom: 72px; }
+    @media (max-width: 1220px) {
+      .glass-float.float-top { left: -34px; }
+      .glass-float.float-bot { right: -22px; }
+    }
+    @media (max-width: 1040px) {
+      .glass-float { display: none; }
+    }
+
+    /* Общий титановый смартфон (Hero, Story и App Showcases) */
+    .phone-frame {
+      width: 292px;
+      background: linear-gradient(145deg, #525d73 0%, #1c222e 26%, #313b4f 58%, #0f131d 100%);
+      border-radius: 44px;
+      padding: 4px;
+      box-shadow:
+        0 40px 96px -18px rgba(0, 0, 0, 0.92),
+        0 0 0 1px rgba(255, 255, 255, 0.15),
+        inset 0 1px 1px rgba(255, 255, 255, 0.36);
+      position: relative;
+      z-index: 2;
+      transform: rotateX(var(--hero-rx)) rotateY(var(--hero-ry));
+      transition: transform 240ms var(--ease);
+      will-change: transform;
+    }
+    .phone-bezel {
+      background: #030407;
+      border-radius: 40px;
+      padding: 9px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
     }
     .phone-frame::before {
       content: "";
       position: absolute;
       left: -3px;
-      top: 112px;
-      width: 2px;
-      height: 44px;
+      top: 118px;
+      width: 3px;
+      height: 46px;
       border-radius: 2px 0 0 2px;
-      background: rgba(238, 240, 245, 0.16);
+      background: linear-gradient(180deg, #64748b, #334155);
+      box-shadow: 0 58px 0 #3f4a5d;
     }
     .phone-frame::after {
       content: "";
       position: absolute;
       right: -3px;
-      top: 140px;
-      width: 2px;
-      height: 60px;
+      top: 146px;
+      width: 3px;
+      height: 64px;
       border-radius: 0 2px 2px 0;
-      background: rgba(238, 240, 245, 0.16);
+      background: linear-gradient(180deg, #64748b, #334155);
     }
     .phone-screen {
-      border-radius: 22px;
+      border-radius: 31px;
       overflow: hidden;
       background: #05070B;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       aspect-ratio: 640 / 1344;
       position: relative;
     }
+    .phone-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.015) 28%, transparent 52%);
+      z-index: 2;
+      pointer-events: none;
+    }
     .phone-notch {
       position: absolute;
-      top: 10px;
+      top: 9px;
       left: 50%;
       transform: translateX(-50%);
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #07080d;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      width: 68px;
+      height: 18px;
+      border-radius: 999px;
+      background: #020305;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.06);
       z-index: 3;
       pointer-events: none;
+    }
+    .phone-notch::after {
+      content: "";
+      position: absolute;
+      right: 7px;
+      top: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #38bdf8 0%, #1e3a8a 45%, #020617 100%);
+      opacity: 0.78;
     }
     .phone-screen img {
       position: absolute;
@@ -413,7 +588,7 @@
       height: 100%;
       object-fit: cover;
       opacity: 0;
-      transition: opacity 220ms var(--ease);
+      transition: opacity 240ms var(--ease);
       display: block;
     }
     .phone-screen img.active {
@@ -423,16 +598,21 @@
       display: inline-flex;
       gap: 4px;
       padding: 4px;
-      border-radius: 10px;
-      background: var(--surface);
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.068) 0%, rgba(255, 255, 255, 0.024) 100%);
       border: 1px solid var(--hairline);
+      border-top-color: var(--glass-top);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       flex-wrap: wrap;
       justify-content: center;
+      position: relative;
+      z-index: 2;
     }
     .screen-tab {
       height: 32px;
       padding: 0 12px;
-      border-radius: 6px;
+      border-radius: 8px;
       border: 0;
       background: transparent;
       color: var(--text-sec);
@@ -446,7 +626,7 @@
     .screen-tab.active {
       background: var(--surface-raised);
       color: var(--text);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
     }
     .screen-caption {
       font-size: 12px;
@@ -455,9 +635,394 @@
       min-height: 18px;
     }
 
-    /* Рабочая область калькулятора */
+    /* =====================================================================
+       SCROLL-DRIVEN PRODUCT STAGE (#story): 4 скролл-акта как в премиальных 3D сайтах
+       ===================================================================== */
+    .story-section {
+      padding: 72px 0 0;
+      position: relative;
+    }
+    .story-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .story-header h2 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .story-header p {
+      font-size: 14.5px;
+      color: var(--text-sec);
+      margin-top: 6px;
+      max-width: 34rem;
+    }
+
+    .story-track {
+      height: 250vh;
+      position: relative;
+    }
+    .story-sticky {
+      position: sticky;
+      top: 76px;
+      height: clamp(560px, calc(100vh - 96px), 700px);
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.056) 0%, rgba(255, 255, 255, 0.018) 100%);
+      border: 1px solid var(--hairline);
+      border-top-color: var(--glass-top);
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
+      box-shadow: 0 32px 76px -28px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      align-items: center;
+      padding: 32px 38px;
+      gap: 24px;
+      --story-accent: #38BDF8;
+    }
+    .story-section[data-step="0"] .story-sticky { --story-accent: #38BDF8; }
+    .story-section[data-step="1"] .story-sticky { --story-accent: #34D399; }
+    .story-section[data-step="2"] .story-sticky { --story-accent: #A78BFA; }
+    .story-section[data-step="3"] .story-sticky { --story-accent: #FBBF24; }
+
+    .story-atmosphere {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(540px 440px at 70% 52%, color-mix(in srgb, var(--story-accent) 20%, transparent), transparent 72%);
+      transition: background 420ms var(--ease);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .story-watermark {
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(78px, 11vw, 152px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.055);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      transition: opacity 280ms var(--ease), transform 420ms var(--ease);
+    }
+
+    .story-copy-col {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+    .story-step-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .story-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: rgba(5, 7, 11, 0.5);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease), color 180ms var(--ease), background-color 180ms var(--ease);
+    }
+    .story-pill .mono { font-size: 11px; opacity: 0.7; }
+    .story-pill:hover { color: var(--text); border-color: var(--hairline-strong); }
+    .story-pill.active {
+      background: color-mix(in srgb, var(--story-accent) 16%, rgba(12, 16, 26, 0.75));
+      border-color: color-mix(in srgb, var(--story-accent) 55%, transparent);
+      color: var(--text);
+    }
+
+    .story-chapters {
+      display: grid;
+      align-items: center;
+    }
+    .story-chapter {
+      grid-area: 1 / 1;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 110ms var(--ease), transform 160ms var(--ease);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .story-chapter.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      transition: opacity 220ms var(--ease) 90ms, transform 240ms var(--ease) 90ms;
+    }
+    .story-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--story-accent);
+      margin-bottom: 10px;
+    }
+    .story-chapter h3 {
+      font-size: clamp(24px, 2.8vw, 34px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .story-chapter p {
+      font-size: 15px;
+      color: var(--text-sec);
+      line-height: 1.58;
+      max-width: 31rem;
+      margin-bottom: 18px;
+    }
+    .story-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .story-fact {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(5, 7, 11, 0.48);
+      border: 1px solid var(--hairline);
+    }
+    .story-fact strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .story-fact span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .story-progress-bar {
+      height: 3px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      max-width: 240px;
+    }
+    .story-progress-fill {
+      height: 100%;
+      width: 25%;
+      background: var(--story-accent);
+      transition: width 260ms var(--ease), background-color 260ms var(--ease);
+    }
+
+    /* Сцена 3D-телефона в Story */
+    .story-visual-col {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1300px;
+      min-height: 460px;
+    }
+    .story-phone {
+      width: 244px;
+      border-radius: 38px;
+      background: linear-gradient(145deg, #525d73 0%, #1c222e 26%, #313b4f 58%, #0f131d 100%);
+      padding: 4px;
+      box-shadow:
+        0 38px 88px -18px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.32);
+      position: relative;
+      transition: transform 520ms var(--ease);
+      will-change: transform;
+    }
+    .story-section[data-step="0"] .story-phone { transform: rotateY(-12deg) rotateX(4deg) scale(1); }
+    .story-section[data-step="1"] .story-phone { transform: rotateY(11deg) rotateX(2deg) scale(1.03); }
+    .story-section[data-step="2"] .story-phone { transform: rotateY(0deg) rotateX(0deg) scale(1.05); }
+    .story-section[data-step="3"] .story-phone { transform: rotateY(-9deg) rotateX(-3deg) scale(1.01); }
+
+    .story-phone .phone-bezel { border-radius: 36px; padding: 8px; }
+    .story-phone .phone-screen { border-radius: 28px; }
+    .story-phone .phone-notch { width: 62px; height: 16px; top: 8px; }
+
+    /* Выносные callout-аннотации на сцену (как в 3D product sites) */
+    .story-callout {
+      position: absolute;
+      z-index: 4;
+      max-width: 164px;
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, rgba(18, 24, 38, 0.88) 0%, rgba(9, 13, 22, 0.84) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top-color: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.85);
+      transition: opacity 280ms var(--ease), transform 360ms var(--ease);
+    }
+    .story-callout::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--story-accent), rgba(255, 255, 255, 0.1));
+      top: 50%;
+    }
+    .story-callout strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .story-callout span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-sec);
+      line-height: 1.35;
+    }
+    .story-callout.c-left { left: -6px; top: 142px; }
+    .story-callout.c-left::before { right: -18px; }
+    .story-callout.c-right { right: -6px; bottom: 84px; }
+    .story-callout.c-right::before { left: -18px; transform: rotate(180deg); }
+
+    @media (max-width: 1100px) {
+      .story-callout.c-left { left: 0; }
+      .story-callout.c-right { right: 0; }
+    }
+    @media (max-width: 960px), (prefers-reduced-motion: reduce) {
+      .story-track { height: auto; }
+      .story-sticky {
+        position: relative;
+        top: 0;
+        height: auto;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 24px 20px;
+        gap: 24px;
+      }
+      .story-chapters { display: block; min-height: 0; }
+      .story-chapter {
+        grid-area: auto;
+        position: relative;
+        display: none;
+        opacity: 1;
+        transform: none;
+      }
+      .story-chapter.active { display: flex; }
+      .story-phone { width: 224px; transform: none !important; }
+      .story-visual-col { min-height: 0; padding: 8px 0; }
+      .story-callout { display: none; }
+      .story-watermark { display: none; }
+    }
+
+    /* =====================================================================
+       PILLARS (01 / 02 / 03 — Editorial Problem -> Fix в духе Moldara)
+       ===================================================================== */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .pillars-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    }
+    .pillars-lead h2 {
+      font-size: clamp(23px, 3vw, 30px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+    .pillars-lead p {
+      font-size: 14.5px;
+      color: var(--text-sec);
+      line-height: 1.6;
+      max-width: 28rem;
+    }
+    .pillars-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .pillars-cards { grid-template-columns: minmax(0, 1fr); }
+    }
+    .pillar-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.056) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid var(--hairline);
+      border-top-color: var(--glass-top);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .pillar-card h3 {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .pillar-card p {
+      font-size: 13px;
+      color: var(--text-sec);
+      line-height: 1.5;
+    }
+    .pillar-meter {
+      display: flex;
+      gap: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+    }
+    .pillar-meter span {
+      flex: 1;
+      height: 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .pillar-meter span.on { background: var(--accent); }
+    .pillar-meter.m2 span.on { background: var(--positive); }
+    .pillar-meter.m3 span.on { background: var(--night); }
+
+    /* =====================================================================
+       КАЛЬКУЛЯТОР И КОКПИТ ПРОДУКТА
+       ===================================================================== */
+    section[id] { scroll-margin-top: 84px; }
     .section {
-      padding: 64px 0 0;
+      padding: 68px 0 0;
     }
     .section-head {
       display: flex;
@@ -465,12 +1030,12 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .section-head h2 {
-      font-size: 26px;
+      font-size: clamp(23px, 3vw, 30px);
       font-weight: 500;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       line-height: 1.2;
     }
     .section-head p {
@@ -479,22 +1044,69 @@
       margin-top: 4px;
     }
 
+    /* Быстрый выбор циклов прямо перед калькулятором */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 880px) {
+      .presets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 500px) {
+      .presets-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .preset-card {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.056) 0%, rgba(255, 255, 255, 0.02) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--hairline);
+      border-top-color: var(--glass-top);
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .preset-card:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--hairline-strong);
+    }
+    .preset-card strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+    .preset-card span {
+      font-size: 12px;
+      color: var(--text-sec);
+    }
+
     .workbench {
       display: grid;
-      grid-template-columns: 340px minmax(0, 1fr);
+      grid-template-columns: 344px minmax(0, 1fr);
       gap: 20px;
       align-items: start;
     }
     .workbench > * { min-width: 0; }
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .workbench { grid-template-columns: minmax(0, 1fr); }
     }
 
     .panel {
-      background: var(--surface);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.064) 0%, rgba(255, 255, 255, 0.024) 100%);
+      backdrop-filter: blur(24px) saturate(135%);
+      -webkit-backdrop-filter: blur(24px) saturate(135%);
       border: 1px solid var(--hairline);
-      border-radius: 16px;
-      padding: 20px;
+      border-top-color: var(--glass-top);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow:
+        0 24px 56px -22px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
 
     .group-label {
@@ -529,31 +1141,73 @@
       width: 100%;
       height: 38px;
       padding: 0 12px;
-      border-radius: 8px;
-      background: var(--surface-raised);
+      border-radius: 10px;
+      background: rgba(5, 7, 11, 0.56);
       border: 1px solid var(--hairline);
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 13.5px;
       outline: none;
-      transition: border-color 140ms var(--ease);
+      transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease);
     }
     select {
       appearance: none;
       -webkit-appearance: none;
       padding-right: 32px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a3a9b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 10px center;
       cursor: pointer;
     }
+    select option { background: #0c1018; color: #f8fafc; }
     input[type="number"], input[type="date"] {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
     }
-    select:focus, input:focus { border-color: var(--accent); }
+    select:focus, input[type="number"]:focus, input[type="date"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+    }
 
-    /* Конструктор своего цикла */
+    /* Интерактивный слайдер ставки (в стиле продуктовых симуляторов) */
+    .slider-wrap {
+      margin: 8px 0 4px;
+    }
+    input[type="range"].rate-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].rate-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--text);
+      border: 2px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      cursor: grab;
+      transition: transform 120ms var(--ease);
+    }
+    input[type="range"].rate-slider::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.14);
+    }
+    input[type="range"].rate-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--text);
+      border: 2px solid var(--accent);
+      cursor: grab;
+    }
+
     .custom-cycle-box {
       padding: 12px;
       border-radius: 10px;
@@ -595,15 +1249,14 @@
     .cycle-pill.night { background: var(--night-dim); border-color: var(--night-border); color: var(--night); }
     .cycle-pill.full { background: var(--full-dim); border-color: var(--full-border); color: var(--full); }
 
-    /* Кастомный Switch вместо стандартного браузерного чекбокса */
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       min-height: 42px;
       padding: 8px 12px;
-      border-radius: 8px;
-      background: var(--surface-raised);
+      border-radius: 10px;
+      background: rgba(5, 7, 11, 0.44);
       border: 1px solid var(--hairline);
       margin-top: 8px;
       font-size: 13px;
@@ -611,9 +1264,9 @@
       cursor: pointer;
       user-select: none;
       gap: 12px;
-      transition: border-color 140ms var(--ease);
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
     }
-    .toggle-row:hover { border-color: var(--hairline-strong); color: var(--text); }
+    .toggle-row:hover { border-color: var(--hairline-strong); background: rgba(255, 255, 255, 0.045); color: var(--text); }
     .switch-wrap {
       position: relative;
       display: inline-flex;
@@ -658,7 +1311,6 @@
       outline-offset: 2px;
     }
 
-    /* Карточка расчёта */
     .main-col {
       display: flex;
       flex-direction: column;
@@ -680,7 +1332,7 @@
     .salary-figure {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: clamp(28px, 4vw, 36px);
+      font-size: clamp(28px, 4vw, 38px);
       font-weight: 500;
       line-height: 1;
       letter-spacing: -0.02em;
@@ -688,7 +1340,7 @@
     }
     .meta-pill {
       padding: 6px 12px;
-      border-radius: 6px;
+      border-radius: 8px;
       background: var(--surface-raised);
       border: 1px solid var(--hairline);
       font-family: var(--font-mono);
@@ -696,9 +1348,7 @@
       color: var(--text-sec);
     }
 
-    .progress-block {
-      margin-bottom: 16px;
-    }
+    .progress-block { margin-bottom: 16px; }
     .progress-head {
       display: flex;
       justify-content: space-between;
@@ -736,9 +1386,10 @@
     }
     .stat-card {
       padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--surface-raised);
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.02) 100%);
       border: 1px solid var(--hairline);
+      border-top-color: rgba(255, 255, 255, 0.14);
     }
     .stat-card span {
       display: block;
@@ -754,7 +1405,6 @@
       color: var(--text);
     }
 
-    /* Быстрые пресеты под полями ввода */
     .quick-row {
       display: flex;
       gap: 6px;
@@ -775,7 +1425,6 @@
     }
     .quick-chip:hover { color: var(--text); border-color: var(--hairline-strong); }
 
-    /* Прогноз на 6 месяцев (диаграмма) */
     .forecast-head {
       display: flex;
       justify-content: space-between;
@@ -848,15 +1497,9 @@
       border: 1px solid var(--hairline);
       transition: background-color 140ms var(--ease), border-color 140ms var(--ease), height 240ms var(--ease);
     }
-    .bar-col:hover .bar-rect {
-      background: var(--surface-hover);
-      border-color: var(--hairline-strong);
-    }
+    .bar-col:hover .bar-rect { background: var(--surface-hover); border-color: var(--hairline-strong); }
     .bar-col:hover .bar-val { color: var(--text); }
-    .bar-col.active .bar-rect {
-      background: var(--accent-dim);
-      border-color: var(--accent);
-    }
+    .bar-col.active .bar-rect { background: var(--accent-dim); border-color: var(--accent); }
     .bar-col.active .bar-val { color: var(--accent); }
     .forecast-labels {
       display: grid;
@@ -926,15 +1569,8 @@
       flex-wrap: wrap;
       margin-bottom: 16px;
     }
-    .cal-title {
-      font-size: 18px;
-      font-weight: 500;
-    }
-    .cal-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .cal-title { font-size: 18px; font-weight: 500; }
+    .cal-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
     .cal-nav {
       display: flex;
       gap: 6px;
@@ -944,7 +1580,7 @@
     .ctrl-btn {
       height: 32px;
       padding: 0 12px;
-      border-radius: 6px;
+      border-radius: 8px;
       background: var(--surface-raised);
       border: 1px solid var(--hairline);
       color: var(--text);
@@ -968,11 +1604,7 @@
       border: 1px solid var(--hairline);
       margin-bottom: 16px;
     }
-    .brush-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      padding: 0 6px;
-    }
+    .brush-label { font-size: 12px; color: var(--text-muted); padding: 0 6px; }
     .brush-chip {
       height: 28px;
       padding: 0 10px;
@@ -1010,23 +1642,23 @@
 
     .day-cell {
       height: 60px;
-      border-radius: 8px;
+      border-radius: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2px;
-      background: var(--surface-raised);
+      background: rgba(255, 255, 255, 0.032);
       border: 1px solid var(--hairline);
       user-select: none;
       cursor: pointer;
       position: relative;
-      transition: border-color 140ms var(--ease), transform 120ms var(--ease);
+      transition: border-color 140ms var(--ease), transform 120ms var(--ease), background-color 140ms var(--ease);
     }
-    .day-cell:hover { border-color: var(--hairline-strong); }
-    .day-cell:active { transform: scale(0.97); }
+    .day-cell:hover { border-color: var(--hairline-strong); background: rgba(255, 255, 255, 0.055); }
+    .day-cell:active { transform: scale(0.96); }
     .day-cell.muted { opacity: 0.28; }
-    .day-cell.today { border-color: var(--text) !important; }
+    .day-cell.today { border-color: var(--text) !important; box-shadow: inset 0 0 0 1px rgba(248, 250, 252, 0.25); }
     .day-cell.has-override::after {
       content: "";
       position: absolute;
@@ -1048,20 +1680,24 @@
       line-height: 1;
     }
     .day-cell.shift-day {
-      background: var(--accent-dim);
-      border-color: var(--accent-border);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.17) 0%, rgba(56, 189, 248, 0.08) 100%);
+      border-color: rgba(56, 189, 248, 0.34);
+      border-top-color: rgba(56, 189, 248, 0.54);
     }
     .day-cell.shift-night {
-      background: var(--night-dim);
-      border-color: var(--night-border);
+      background: linear-gradient(180deg, rgba(167, 139, 250, 0.17) 0%, rgba(167, 139, 250, 0.08) 100%);
+      border-color: rgba(167, 139, 250, 0.34);
+      border-top-color: rgba(167, 139, 250, 0.54);
     }
     .day-cell.shift-full {
-      background: var(--full-dim);
-      border-color: var(--full-border);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.17) 0%, rgba(251, 191, 36, 0.08) 100%);
+      border-color: rgba(251, 191, 36, 0.34);
+      border-top-color: rgba(251, 191, 36, 0.54);
     }
     .day-cell.both-off {
-      background: rgba(76, 195, 138, 0.09);
-      border-color: rgba(76, 195, 138, 0.45);
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.14) 0%, rgba(52, 211, 153, 0.06) 100%);
+      border-color: rgba(52, 211, 153, 0.42);
+      border-top-color: rgba(52, 211, 153, 0.62);
     }
     .shared-tag {
       font-family: var(--font-mono);
@@ -1092,75 +1728,89 @@
       font-size: 12px;
       color: var(--text-sec);
     }
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
+    .legend-item { display: inline-flex; align-items: center; gap: 8px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
 
-    /* Популярные графики */
-    .presets-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-    @media (max-width: 880px) {
-      .presets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 500px) {
-      .presets-grid { grid-template-columns: minmax(0, 1fr); }
-    }
-    .preset-card {
-      padding: 16px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      text-align: left;
-      color: var(--text);
-      cursor: pointer;
-      transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
-    }
-    .preset-card:hover {
-      background: var(--surface-raised);
-      border-color: var(--hairline-strong);
-    }
-    .preset-card strong {
-      display: block;
-      font-size: 14.5px;
-      font-weight: 500;
-      margin-bottom: 4px;
-    }
-    .preset-card span {
-      font-size: 12.5px;
-      color: var(--text-sec);
-    }
-
-    /* Блок мобильного приложения с реальным скриншотом */
+    /* =====================================================================
+       ФИНАЛЬНЫЙ ПОДИУМ ПРИЛОЖЕНИЯ (#app — экран «График» + кольцевой пьедестал)
+       ===================================================================== */
     .app-showcase {
-      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.072) 0%, rgba(255, 255, 255, 0.024) 100%);
+      backdrop-filter: blur(28px) saturate(145%);
+      -webkit-backdrop-filter: blur(28px) saturate(145%);
       border: 1px solid var(--hairline);
-      border-radius: 16px;
-      padding: 32px;
+      border-top-color: var(--glass-top);
+      border-radius: 26px;
+      padding: 42px;
+      box-shadow: 0 32px 72px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 36px;
       align-items: center;
     }
-    @media (max-width: 800px) {
+    .app-showcase::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(480px 360px at 78% 58%, rgba(56, 189, 248, 0.14), transparent 72%),
+        radial-gradient(360px 280px at 72% 24%, rgba(52, 211, 153, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+    .app-showcase-bgtype {
+      position: absolute;
+      right: -12px;
+      top: 18px;
+      font-size: clamp(64px, 9vw, 118px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(248, 250, 252, 0.045);
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+    .app-showcase > :not(.app-showcase-bgtype) { min-width: 0; position: relative; z-index: 2; }
+    @media (max-width: 840px) {
       .app-showcase {
         grid-template-columns: minmax(0, 1fr);
-        padding: 24px 20px;
+        padding: 26px 20px;
       }
+      .app-showcase-bgtype { display: none; }
+    }
+    .app-brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .app-brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    }
+    .app-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.11);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      color: var(--positive);
+      font-size: 12px;
+      font-weight: 500;
     }
     .app-showcase h2 {
-      font-size: 26px;
+      font-size: clamp(24px, 3vw, 32px);
       font-weight: 500;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       margin-bottom: 12px;
     }
     .app-showcase-lead {
@@ -1192,34 +1842,105 @@
     }
     .showcase-visual {
       display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
+      position: relative;
+      padding-bottom: 28px;
+    }
+    .podium-ring {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 278px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.22) 0%, rgba(16, 185, 129, 0.08) 52%, transparent 76%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 36px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+      z-index: 1;
     }
     .mini-phone {
-      width: 224px;
-      background: var(--bg-deep);
-      border-radius: 22px;
-      padding: 8px;
-      border: 1px solid var(--hairline-strong);
+      width: 248px;
+      background: linear-gradient(145deg, #525d73 0%, #1c222e 26%, #313b4f 58%, #0f131d 100%);
+      border-radius: 38px;
+      padding: 4px;
+      box-shadow:
+        0 32px 76px -14px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.34);
+      position: relative;
+      z-index: 2;
     }
-    .mini-phone img {
-      width: 100%;
-      display: block;
-      border-radius: 14px;
+    .mini-phone::before {
+      content: "";
+      position: absolute;
+      left: -3px;
+      top: 98px;
+      width: 3px;
+      height: 36px;
+      border-radius: 2px 0 0 2px;
+      background: linear-gradient(180deg, #64748b, #334155);
+      box-shadow: 0 46px 0 #3f4a5d;
     }
-    .app-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      height: 28px;
-      padding: 0 11px;
+    .mini-phone::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 122px;
+      width: 3px;
+      height: 52px;
+      border-radius: 0 2px 2px 0;
+      background: linear-gradient(180deg, #64748b, #334155);
+    }
+    .mini-phone-bezel {
+      background: #030407;
+      border-radius: 34px;
+      padding: 7px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+    .mini-phone-screen {
+      position: relative;
+      border-radius: 27px;
+      overflow: hidden;
+      background: #05070B;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mini-phone-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.015) 28%, transparent 52%);
+      pointer-events: none;
+    }
+    .mini-phone-notch {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 15px;
       border-radius: 999px;
-      background: rgba(76, 195, 138, 0.1);
-      border: 1px solid rgba(76, 195, 138, 0.3);
-      color: var(--positive);
-      font-size: 12px;
-      font-weight: 500;
-      margin-bottom: 14px;
+      background: #020305;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 3;
+      pointer-events: none;
     }
+    .mini-phone-notch::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      top: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #38bdf8 0%, #1e3a8a 45%, #020617 100%);
+      opacity: 0.78;
+    }
+    .mini-phone img { width: 100%; display: block; }
+
     .app-cta-row {
       display: flex;
       align-items: center;
@@ -1231,9 +1952,12 @@
       align-items: center;
       gap: 12px;
       padding: 8px 14px 8px 8px;
-      border-radius: 12px;
-      background: var(--surface-raised);
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.028) 100%);
       border: 1px solid var(--hairline-strong);
+      border-top-color: var(--glass-top);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
     .qr-img {
       width: 76px;
@@ -1248,14 +1972,43 @@
       gap: 2px;
       max-width: 155px;
     }
-    .qr-meta strong {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
+    .qr-meta strong { font-size: 13px; font-weight: 500; color: var(--text); }
+    .qr-meta span { font-size: 12px; line-height: 1.35; color: var(--text-muted); }
+
+    /* SEO гайды перелинковка */
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
     }
-    .qr-meta span {
+    @media (max-width: 920px) {
+      .guides-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 500px) {
+      .guides-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .guide-link {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.048) 0%, rgba(255, 255, 255, 0.018) 100%);
+      border: 1px solid var(--hairline);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .guide-link:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--hairline-strong);
+    }
+    .guide-link strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+    .guide-link span {
+      display: block;
       font-size: 12px;
-      line-height: 1.35;
       color: var(--text-muted);
     }
 
@@ -1274,14 +2027,14 @@
     }
 
     /* FAQ */
-    .faq-list {
-      display: grid;
-      gap: 8px;
-    }
+    .faq-list { display: grid; gap: 8px; }
     details.faq-item {
-      background: var(--surface);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.052) 0%, rgba(255, 255, 255, 0.02) 100%);
       border: 1px solid var(--hairline);
-      border-radius: 12px;
+      border-top-color: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 14px;
       padding: 16px 20px;
     }
     details.faq-item summary {
@@ -1304,7 +2057,6 @@
       line-height: 1.6;
     }
 
-    /* Футер */
     footer {
       margin-top: 64px;
       padding-top: 24px;
@@ -1318,7 +2070,7 @@
     }
     .footer-links {
       display: flex;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
     }
     footer a {
@@ -1333,13 +2085,15 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(12px);
-      background: var(--surface-raised);
+      background: rgba(15, 20, 32, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--hairline-strong);
       color: var(--text);
       font-size: 13px;
       font-weight: 500;
       padding: 10px 16px;
-      border-radius: 8px;
+      border-radius: 10px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 180ms var(--ease), transform 180ms var(--ease);
@@ -1347,6 +2101,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.8);
     }
     .toast.show {
       opacity: 1;
@@ -1355,8 +2110,8 @@
 
     @media print {
       body { background: #fff !important; color: #000 !important; }
-      .topbar-wrap, .hero, .panel-settings, .brush-bar, .cal-nav, .toolbar-actions,
-      .presets-section, .app-section, .faq-section, .ad-slot, footer, .toast {
+      .topbar-wrap, .hero, .story-section, .pillars-section, .panel-settings, .brush-bar, .cal-nav, .toolbar-actions,
+      .presets-grid, .app-section, .guides-section, .faq-section, .ad-slot, footer, .toast {
         display: none !important;
       }
       .workbench { display: block !important; }
@@ -1381,10 +2136,11 @@
   <div class="topbar-wrap">
     <header class="topbar">
       <a class="brand" href="./">
-        <img src="./favicon.png" alt="Сменщик" width="28" height="28" />
+        <img src="./favicon.png?v=4" alt="Сменщик" width="30" height="30" />
         <span>Сменщик</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Навигация по разделу">
+        <a href="#story">Обзор</a>
         <a href="#calculator">Калькулятор</a>
         <a href="#app">Приложение</a>
         <a href="#faq">Вопросы</a>
@@ -1396,7 +2152,10 @@
   </div>
 
   <div class="container">
-    <section class="hero">
+    <!-- 1. HERO: глубина + 3D телефон + чёткое продуктовое обещание -->
+    <section class="hero" id="hero">
+      <div class="hero-backdrop-type" aria-hidden="true">СМЕНЩИК</div>
+
       <div>
         <div class="status-line">
           <span class="status-dot" id="todayDot"></span>
@@ -1404,13 +2163,13 @@
           <span id="todayNextText" style="color: var(--text-muted);"></span>
         </div>
 
-        <h1>График смен и расчёт зарплаты без лишних таблиц</h1>
+        <h1>График смен и точный расчёт зарплаты</h1>
         <p class="hero-sub">
-          Циклы 2/2, 3/3, 5/2 и сутки через трое, ночные доплаты по ТК РФ, праздничные ×2, аванс и налог в одном расписании. Работает прямо в браузере и в приложении для Android.
+          Циклы 2/2, 3/3, 5/2, сутки 1/3 и вахта 15/15. Ночные доплаты по ТК РФ, праздничные ×2, аванс и чистая выплата на руки — в браузере и на Android.
         </p>
 
         <div class="hero-cta">
-          <a class="btn btn-lg btn-primary" href="#calculator">Открыть калькулятор</a>
+          <a class="btn btn-lg btn-primary" href="#calculator">Посчитать в браузере</a>
           <a class="btn btn-lg btn-secondary" href="https://www.rustore.ru/catalog/app/com.smena.shiftsalary" target="_blank" rel="noopener">
             Скачать для Android
           </a>
@@ -1423,23 +2182,51 @@
           </span>
           <span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            Данные хранятся локально
+            Данные локально
           </span>
           <span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            Экспорт в .ics календарь
+            Экспорт .ics
           </span>
+        </div>
+
+        <div class="hero-kpis">
+          <div class="hero-kpi">
+            <strong>9+</strong>
+            <span>схем и свой цикл</span>
+          </div>
+          <div class="hero-kpi">
+            <strong>+20% / ×2</strong>
+            <span>ночь и праздники</span>
+          </div>
+          <div class="hero-kpi">
+            <strong>0 ₽</strong>
+            <span>бесплатно в RuStore</span>
+          </div>
         </div>
       </div>
 
-      <div class="device-stage">
-        <div class="phone-frame">
-          <div class="phone-notch"></div>
-          <div class="phone-screen" id="phoneScreen">
-            <img src="./screen-calendar.jpg" alt="Главный экран приложения Сменщик с календарём и расчётом зарплаты" class="active" data-screen="calendar" />
-            <img src="./screen-analytics.jpg" alt="Экран аналитики дохода и прогноза выплат по датам в Сменщик" data-screen="analytics" />
-            <img src="./screen-cycle.jpg" alt="Умный генератор графика смен 2/2, 1/3, 5/2 в Сменщик" data-screen="cycle" />
-            <img src="./screen-settings.jpg" alt="Экран тарифов, ночных доплат и коэффициентов переработок в Сменщик" data-screen="settings" />
+      <div class="device-stage" id="heroStage">
+        <div class="phone-wrap">
+          <div class="phone-halo" aria-hidden="true"></div>
+          <div class="glass-float float-top">
+            <span>Смена сегодня · 12ч</span>
+            <strong style="color: var(--positive);">+4 176 ₽</strong>
+          </div>
+          <div class="glass-float float-bot">
+            <span>Доплаты по ТК РФ</span>
+            <strong>Ночь +20% · ×2</strong>
+          </div>
+          <div class="phone-frame" id="heroPhoneFrame">
+            <div class="phone-bezel">
+              <div class="phone-screen" id="phoneScreen">
+                <div class="phone-notch"></div>
+                <img src="./screen-calendar.jpg" alt="Главный экран приложения Сменщик с календарём и расчётом зарплаты" class="active" data-screen="calendar" />
+                <img src="./screen-analytics.jpg" alt="Экран аналитики дохода и прогноза выплат по датам в Сменщик" data-screen="analytics" />
+                <img src="./screen-cycle.jpg" alt="Умный генератор графика смен 2/2, 1/3, 5/2 в Сменщик" data-screen="cycle" />
+                <img src="./screen-settings.jpg" alt="Экран тарифов, ночных доплат и коэффициентов переработок в Сменщик" data-screen="settings" />
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1453,16 +2240,192 @@
       </div>
     </section>
 
-    <section class="section" id="calculator">
-      <div class="section-head">
+    <!-- 2. SCROLL-DRIVEN PRODUCT STAGE: 4 главы знакомства с продуктом на 1 сцене -->
+    <section class="story-section" id="story" data-step="0">
+      <div class="story-header">
         <div>
-          <h2>Калькулятор смен и дохода</h2>
-          <p>Все изменения автоматически сохраняются в вашем браузере</p>
+          <h2>Один экран для графика, ночных и зарплаты</h2>
+          <p>Прокрутите ниже или выберите модуль — покажем, как приложение «Сменщик» ведёт весь ваш месяц.</p>
         </div>
       </div>
 
+      <div class="story-track" id="storyTrack">
+        <div class="story-sticky">
+          <div class="story-atmosphere" aria-hidden="true"></div>
+          <div class="story-watermark" id="storyWatermark" aria-hidden="true">ГРАФИК</div>
+
+          <div class="story-copy-col">
+            <div class="story-step-nav" id="storyNav" role="tablist" aria-label="Разделы приложения Сменщик">
+              <button type="button" class="story-pill active" data-step-btn="0"><span class="mono">01</span> График</button>
+              <button type="button" class="story-pill" data-step-btn="1"><span class="mono">02</span> Доход</button>
+              <button type="button" class="story-pill" data-step-btn="2"><span class="mono">03</span> Циклы</button>
+              <button type="button" class="story-pill" data-step-btn="3"><span class="mono">04</span> Тарифы</button>
+            </div>
+
+            <div class="story-chapters">
+              <article class="story-chapter active" data-chapter="0">
+                <div class="story-kicker">01 / КАЛЕНДАРЬ И РАЗМЕТКА</div>
+                <h3>Все смены на месяцы вперёд за одно касание</h3>
+                <p>Задайте ритм один раз — сетка сама раскрасит дневные, ночные и суточные смены, а любую подработку или выходной можно поправить кистью по клику.</p>
+                <div class="story-facts">
+                  <div class="story-fact">
+                    <strong>Кисть смен</strong>
+                    <span>Правка любого дня в 1 тап поверх основного цикла</span>
+                  </div>
+                  <div class="story-fact">
+                    <strong>Статус «Сегодня»</strong>
+                    <span>Сразу видно тип смены и сколько осталось до выходного</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="story-chapter" data-chapter="1">
+                <div class="story-kicker">02 / АНАЛИТИКА И АВАНС</div>
+                <h3>Чистая сумма на руки ещё до расчётного листа</h3>
+                <p>Делит месяц на аванс (1–15) и зарплату (16–31), отделяет базу от ночных и праздничных, и показывает реальную цену часа с учётом НДФЛ.</p>
+                <div class="story-facts">
+                  <div class="story-fact">
+                    <strong>1–15 и 16–31</strong>
+                    <span>Точный прогноз аванса и остатка выплаты</span>
+                  </div>
+                  <div class="story-fact">
+                    <strong>На руки / Gross</strong>
+                    <span>Переключатель НДФЛ 13% в одно касание</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="story-chapter" data-chapter="2">
+                <div class="story-kicker">03 / ГЕНЕРАТОР ЦИКЛОВ</div>
+                <h3>От 2/2 и пятидневки до вахты 15/15 и суток 1/3</h3>
+                <p>Выбирайте готовые шаблоны или собирайте любую уникальную последовательность дней, ночей, суток 24ч и отсыпных в визуальном конструкторе.</p>
+                <div class="story-facts">
+                  <div class="story-fact">
+                    <strong>9+ шаблонов</strong>
+                    <span>2/2, 3/3, 4/2, 5/2, Д/Н/48, 1/3, 1/2, вахта 15/15</span>
+                  </div>
+                  <div class="story-fact">
+                    <strong>Свой конструктор</strong>
+                    <span>Повторение любой длины с точным стартом</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="story-chapter" data-chapter="3">
+                <div class="story-kicker">04 / ТАРИФЫ ПО ТК РФ</div>
+                <h3>Ночные часы, госпраздники ×2 и переработка ×1.5</h3>
+                <p>Укажите почасовую ставку, оплату за смену или оклад — калькулятор сам выделит до 8 ночных часов с 22:00 до 06:00 и сверит выработку с нормой 2026–2027.</p>
+                <div class="story-facts">
+                  <div class="story-fact">
+                    <strong>Ст. 153 и 154 ТК РФ</strong>
+                    <span>Доплата за ночь от +20% и ×2 в праздники</span>
+                  </div>
+                  <div class="story-fact">
+                    <strong>100% офлайн</strong>
+                    <span>Работает без интернета и без серверов</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="story-progress-bar" aria-hidden="true">
+              <div class="story-progress-fill" id="storyProgressFill"></div>
+            </div>
+          </div>
+
+          <div class="story-visual-col">
+            <div class="story-callout c-left" id="storyCalloutLeft">
+              <strong id="storyCalloutLeftTitle">Кисть быстрой разметки</strong>
+              <span id="storyCalloutLeftSub">Закрашивает дневные, ночные и сутки одним касанием</span>
+            </div>
+
+            <div class="story-phone">
+              <div class="phone-bezel">
+                <div class="phone-screen" id="storyPhoneScreen">
+                  <div class="phone-notch"></div>
+                  <img src="./screen-calendar.jpg" alt="Экран График в Сменщике" class="active" data-story-img="0" />
+                  <img src="./screen-analytics.jpg" alt="Экран Доход и аналитика в Сменщике" data-story-img="1" />
+                  <img src="./screen-cycle.jpg" alt="Экран настройки цикла смен" data-story-img="2" />
+                  <img src="./screen-settings.jpg" alt="Экран тарифов и доплат по ТК РФ" data-story-img="3" />
+                </div>
+              </div>
+            </div>
+
+            <div class="story-callout c-right" id="storyCalloutRight">
+              <strong id="storyCalloutRightTitle">Итоговая сумма на главном</strong>
+              <span id="storyCalloutRightSub">Моментальный пересчёт после каждого изменения</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EDITORIAL PAIN -> FIX CARDS (01 / 02 / 03 в духе Moldara) -->
+    <section class="section pillars-section">
+      <div class="pillars-grid">
+        <div class="pillars-lead">
+          <h2>Почему таблицы и заметки ошибаются на сменном графике</h2>
+          <p>При сменах 2/2, сутках или вахте обычные календари не умеют считать деньги, а таблицы ломаются на первой же подработке или праздничной ночи.</p>
+        </div>
+        <div class="pillars-cards">
+          <div class="pillar-card">
+            <div>
+              <div class="pillar-num">01 / ТК РФ</div>
+              <h3>Не теряются ночные и праздники</h3>
+              <p>Калькулятор сам отделяет ночные часы с 22:00 до 06:00 и госпраздники РФ по двойному тарифу.</p>
+            </div>
+            <div class="pillar-meter"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+          </div>
+          <div class="pillar-card">
+            <div>
+              <div class="pillar-num">02 / ВЫПЛАТЫ</div>
+              <h3>Понятный аванс и остаток</h3>
+              <p>Смены с 1 по 15 и с 16 по 31 считаются раздельно с учётом НДФЛ, премий и переработки сверх нормы.</p>
+            </div>
+            <div class="pillar-meter m2"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+          </div>
+          <div class="pillar-card">
+            <div>
+              <div class="pillar-num">03 / ПЛАНЫ</div>
+              <h3>Общие выходные и экспорт</h3>
+              <p>Сверьте свой цикл со 2-м графиком на одной сетке и выгрузите смены на 3 месяца в календарь `.ics`.</p>
+            </div>
+            <div class="pillar-meter m3"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE PRODUCT COCKPIT (#calculator + пресеты + слайдер ставки) -->
+    <section class="section" id="calculator">
+      <div class="section-head">
+        <div>
+          <h2>Живой калькулятор смен и дохода</h2>
+          <p>Попробуйте свой график прямо сейчас — все изменения автоматически сохраняются в браузере</p>
+        </div>
+      </div>
+
+      <div class="presets-grid">
+        <button type="button" class="preset-card" data-preset="2-2-day" data-dh="12">
+          <strong>График 2/2 по 12 ч</strong>
+          <span>Классический сменный цикл</span>
+        </button>
+        <button type="button" class="preset-card" data-preset="2-2-day" data-dh="11">
+          <strong>2/2 по 11 ч (склад, ритейл)</strong>
+          <span>12ч смена за вычетом 1ч обеда</span>
+        </button>
+        <button type="button" class="preset-card" data-preset="4-dn" data-dh="12">
+          <strong>День / Ночь / 48</strong>
+          <span>День, ночь, отсыпной, выходной</span>
+        </button>
+        <button type="button" class="preset-card" data-preset="1-3" data-dh="12">
+          <strong>Сутки через трое (1/3)</strong>
+          <span>Дежурства по 24 часа</span>
+        </button>
+      </div>
+
       <div class="workbench">
-        <!-- Левая панель -->
+        <!-- Левая панель настроек -->
         <aside class="panel panel-settings">
           <div class="group-label">Параметры графика</div>
 
@@ -1547,6 +2510,9 @@
             <div class="field">
               <label for="rate">Ставка (₽)</label>
               <input type="number" id="rate" value="450" min="0" step="50" />
+              <div class="slider-wrap" id="rateSliderWrap">
+                <input type="range" class="rate-slider" id="rateSlider" min="150" max="1500" step="10" value="450" aria-label="Быстрый выбор ставки ползунком" />
+              </div>
               <div class="quick-row">
                 <button type="button" class="quick-chip" data-fill-target="rate" data-fill-val="350">350</button>
                 <button type="button" class="quick-chip" data-fill-target="rate" data-fill-val="450">450</button>
@@ -1640,7 +2606,7 @@
           </div>
         </aside>
 
-        <!-- Правая колонка -->
+        <!-- Правая колонка результатов и календаря -->
         <div class="main-col">
           <div class="panel">
             <div class="salary-head">
@@ -1750,52 +2716,30 @@
       </div>
     </section>
 
-    <section class="section presets-section">
-      <div class="section-head">
-        <div>
-          <h2>Популярные графики в 1 клик</h2>
-          <p>Нажмите на шаблон, чтобы сразу перестроить расписание</p>
-        </div>
-      </div>
-      <div class="presets-grid">
-        <button type="button" class="preset-card" data-preset="2-2-day" data-dh="12">
-          <strong>График 2/2 по 12 ч</strong>
-          <span>Классический сменный цикл</span>
-        </button>
-        <button type="button" class="preset-card" data-preset="2-2-day" data-dh="11">
-          <strong>2/2 по 11 ч (склад, ритейл)</strong>
-          <span>12ч смена за вычетом 1ч обеда</span>
-        </button>
-        <button type="button" class="preset-card" data-preset="4-dn" data-dh="12">
-          <strong>День / Ночь / 48</strong>
-          <span>День, ночь, отсыпной, выходной</span>
-        </button>
-        <button type="button" class="preset-card" data-preset="1-3" data-dh="12">
-          <strong>Сутки через трое (1/3)</strong>
-          <span>Дежурства по 24 часа</span>
-        </button>
-      </div>
-    </section>
-
     <div class="ad-slot" id="yandex_rtb_R-A-0000000-1"></div>
 
+    <!-- 5. ФИНАЛЬНЫЙ ПОДИУМ ПРИЛОЖЕНИЯ (#app — экран «График») -->
     <section class="section app-section" id="app">
       <div class="app-showcase">
+        <div class="app-showcase-bgtype" aria-hidden="true">RUSTORE</div>
         <div>
-          <div class="app-status-pill">
-            <span class="dot" style="background: var(--positive)"></span>
-            <span>Вышло в RuStore</span>
+          <div class="app-brand-row">
+            <img class="app-brand-icon" src="./icon-192.png" alt="Иконка Сменщик" width="34" height="34" />
+            <div class="app-status-pill">
+              <span class="dot" style="background: var(--positive)"></span>
+              <span>Вышло в RuStore · Бесплатно</span>
+            </div>
           </div>
-          <h2>Мобильное приложение для Android</h2>
+          <h2>Мобильное приложение «Сменщик»</h2>
           <p class="app-showcase-lead">
-            Приложение «Сменщик» уже доступно в RuStore — работает полностью офлайн, открывается мгновенно и позволяет размечать месяцы смен в одно касание.
+            Весь ваш сменный график и расчёт зарплаты в кармане — открывается мгновенно без браузера и работает 100% офлайн.
           </p>
           <ul class="feature-list">
             <li>
               <span class="feature-icon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
               </span>
-              <span>Работает без интернета, все графики хранятся в памяти телефона</span>
+              <span>Работает без интернета, все смены и тарифы хранятся в телефоне</span>
             </li>
             <li>
               <span class="feature-icon">
@@ -1830,8 +2774,14 @@
           </div>
         </div>
         <div class="showcase-visual">
+          <div class="podium-ring" aria-hidden="true"></div>
           <div class="mini-phone">
-            <img src="./screen-analytics.jpg" alt="Экран прогноза выплат в приложении Сменщик" />
+            <div class="mini-phone-bezel">
+              <div class="mini-phone-screen">
+                <div class="mini-phone-notch"></div>
+                <img src="./screen-calendar.jpg" alt="Главный экран графика смен и календаря в приложении Сменщик" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1839,6 +2789,39 @@
 
     <div class="ad-slot" id="yandex_rtb_R-A-0000000-2"></div>
 
+    <!-- 6. Справочник по сменным графикам (SEO) -->
+    <section class="section guides-section">
+      <div class="section-head">
+        <div>
+          <h2>Справочник и инструкции по графикам</h2>
+          <p>Отдельные страницы под популярные режимы и нормы часов РФ</p>
+        </div>
+      </div>
+      <div class="guides-grid">
+        <a class="guide-link" href="./2-2.html">
+          <strong>График 2/2 (11–12ч)</strong>
+          <span>Оплата по ТК, обед и расчёт ставки</span>
+        </a>
+        <a class="guide-link" href="./sutki-troe.html">
+          <strong>Сутки через трое (1/3)</strong>
+          <span>24ч смены и ночные доплаты</span>
+        </a>
+        <a class="guide-link" href="./vahta.html">
+          <strong>Вахта 15/15</strong>
+          <span>Суммированный учёт и переработки</span>
+        </a>
+        <a class="guide-link" href="./nochnye-smeny.html">
+          <strong>Ночные смены (22–06)</strong>
+          <span>Ст. 96 и 154 ТК РФ, формулы доплат</span>
+        </a>
+        <a class="guide-link" href="./kalendar-norma.html">
+          <strong>Норма часов 2026–2027</strong>
+          <span>Производственный календарь РФ</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
     <section class="section faq-section" id="faq">
       <div class="section-head">
         <div>
@@ -1871,6 +2854,7 @@
       <div class="footer-links">
         <a href="./2-2.html">График 2/2</a>
         <a href="./sutki-troe.html">Сутки 1/3</a>
+        <a href="./vahta.html">Вахта 15/15</a>
         <a href="./nochnye-smeny.html">Ночные ТК РФ</a>
         <a href="./kalendar-norma.html">Норма часов 2026–2027</a>
         <a href="./privacy.html">Политика конфиденциальности</a>
@@ -1987,6 +2971,39 @@
 
     let overrides = JSON.parse(localStorage.getItem('smena_web_overrides') || '{}');
     let holidayOverrides = JSON.parse(localStorage.getItem('smena_web_holidays') || '{}');
+
+    function syncRateSliderUI() {
+      const payMode = document.getElementById('payMode').value;
+      const rateVal = Number(document.getElementById('rate').value) || 0;
+      const wrap = document.getElementById('rateSliderWrap');
+      const slider = document.getElementById('rateSlider');
+      if (!wrap || !slider) return;
+      if (payMode === 'hourly') {
+        wrap.style.display = 'block';
+        slider.min = 150;
+        slider.max = 1500;
+        slider.step = 10;
+        slider.value = Math.max(150, Math.min(1500, rateVal));
+      } else if (payMode === 'per_shift') {
+        wrap.style.display = 'block';
+        slider.min = 1500;
+        slider.max = 15000;
+        slider.step = 100;
+        slider.value = Math.max(1500, Math.min(15000, rateVal));
+      } else {
+        wrap.style.display = 'block';
+        slider.min = 25000;
+        slider.max = 250000;
+        slider.step = 1000;
+        slider.value = Math.max(25000, Math.min(250000, rateVal));
+      }
+    }
+
+    document.getElementById('rateSlider').addEventListener('input', (e) => {
+      document.getElementById('rate').value = e.target.value;
+      saveState();
+      render();
+    });
 
     function getCustomSequence() {
       const cd = Math.max(0, Math.min(15, Math.floor(Number(document.getElementById('cDay').value) || 0)));
@@ -2122,7 +3139,7 @@
         }
         nextEl.textContent = offIn ? `· Выходной ${offIn.getDate()} ${MONTHS_GEN[offIn.getMonth()]}` : '';
       } else {
-        dot.style.background = '#4cc38a';
+        dot.style.background = '#34D399';
         statusEl.innerHTML = `<strong>Сегодня, ${dateStr}</strong> · Выходной`;
         let nextWork = null;
         for (let step = 1; step <= 31; step++) {
@@ -2280,6 +3297,7 @@
     }
 
     function render() {
+      syncRateSliderUI();
       const resolver = createResolver();
       const partner = createPartnerResolver();
       document.getElementById('startDateWrap').style.display = resolver.patKey === '5-2' ? 'none' : 'block';
@@ -2392,6 +3410,125 @@
       sharedLegend.style.display = partner.enabled ? '' : 'none';
       document.getElementById('sharedCountText').textContent = `Общие выходные: ${sharedOffCount}`;
     }
+
+    // 3D лёгкий отклик Hero-телефона на курсор (на десктопах с мышью)
+    const heroStage = document.getElementById('heroStage');
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (heroStage && finePointer && !prefersReduced) {
+      heroStage.addEventListener('mousemove', (e) => {
+        const rect = heroStage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        document.documentElement.style.setProperty('--hero-ry', `${(nx * 10).toFixed(2)}deg`);
+        document.documentElement.style.setProperty('--hero-rx', `${(-ny * 8).toFixed(2)}deg`);
+      });
+      heroStage.addEventListener('mouseleave', () => {
+        document.documentElement.style.setProperty('--hero-ry', '0deg');
+        document.documentElement.style.setProperty('--hero-rx', '0deg');
+      });
+    }
+
+    // Scroll-Driven Product Stage (#story): переключение актов по скроллу и клику
+    const STORY_DATA = [
+      {
+        watermark: 'ГРАФИК',
+        leftTitle: 'Кисть быстрой разметки',
+        leftSub: 'Закрашивает дневные, ночные и сутки одним касанием',
+        rightTitle: 'Итоговая сумма на главном',
+        rightSub: 'Моментальный пересчёт после каждого изменения'
+      },
+      {
+        watermark: 'ДОХОД',
+        leftTitle: 'Аванс и остаток отдельно',
+        leftSub: 'Первая половина 1–15 и вторая 16–31 по ТК РФ',
+        rightTitle: 'Реальная ставка в час',
+        rightSub: 'Сколько приносит каждый отработанный час'
+      },
+      {
+        watermark: 'ЦИКЛЫ',
+        leftTitle: '9+ готовых схем смен',
+        leftSub: '2/2, 3/3, 5/2, сутки 1/3, День/Ночь/48 и вахта 15/15',
+        rightTitle: 'Конструктор любой длины',
+        rightSub: 'Задайте своё чередование смен и отсыпных дней'
+      },
+      {
+        watermark: 'ТК РФ',
+        leftTitle: 'Авто-ночные 22:00–06:00',
+        leftSub: 'Учитывает до 8 ночных часов в каждой смене',
+        rightTitle: 'Праздничные ×2 и норма',
+        rightSub: 'Официальный календарь праздников и нормы 2026–2027'
+      }
+    ];
+
+    const storySection = document.getElementById('story');
+    const storyTrack = document.getElementById('storyTrack');
+    const storyProgressFill = document.getElementById('storyProgressFill');
+    const storyWatermark = document.getElementById('storyWatermark');
+    let currentStoryStep = -1;
+
+    function setStoryStep(stepIdx) {
+      if (!storySection || stepIdx === currentStoryStep) return;
+      currentStoryStep = stepIdx;
+      storySection.dataset.step = String(stepIdx);
+      const data = STORY_DATA[stepIdx];
+      if (storyWatermark && data) storyWatermark.textContent = data.watermark;
+      if (data) {
+        document.getElementById('storyCalloutLeftTitle').textContent = data.leftTitle;
+        document.getElementById('storyCalloutLeftSub').textContent = data.leftSub;
+        document.getElementById('storyCalloutRightTitle').textContent = data.rightTitle;
+        document.getElementById('storyCalloutRightSub').textContent = data.rightSub;
+      }
+      document.querySelectorAll('.story-pill').forEach((btn, i) => {
+        btn.classList.toggle('active', i === stepIdx);
+      });
+      document.querySelectorAll('.story-chapter').forEach((ch, i) => {
+        ch.classList.toggle('active', i === stepIdx);
+      });
+      document.querySelectorAll('#storyPhoneScreen img').forEach((img, i) => {
+        img.classList.toggle('active', i === stepIdx);
+      });
+      if (storyProgressFill) {
+        storyProgressFill.style.width = `${((stepIdx + 1) / STORY_DATA.length) * 100}%`;
+      }
+    }
+
+    function updateStoryFromScroll() {
+      if (!storyTrack || window.innerWidth <= 960 || prefersReduced) return;
+      const rect = storyTrack.getBoundingClientRect();
+      const scrollable = Math.max(1, storyTrack.offsetHeight - window.innerHeight);
+      const passed = Math.min(scrollable, Math.max(0, -rect.top));
+      const ratio = passed / scrollable;
+      const idx = Math.min(STORY_DATA.length - 1, Math.floor(ratio * STORY_DATA.length));
+      setStoryStep(idx);
+    }
+
+    setStoryStep(0);
+    let storyRafPending = false;
+    window.addEventListener('scroll', () => {
+      if (storyRafPending) return;
+      storyRafPending = true;
+      requestAnimationFrame(() => {
+        storyRafPending = false;
+        updateStoryFromScroll();
+      });
+    }, { passive: true });
+    window.addEventListener('resize', updateStoryFromScroll, { passive: true });
+
+    document.getElementById('storyNav').addEventListener('click', (e) => {
+      const btn = e.target.closest('.story-pill');
+      if (!btn) return;
+      const idx = Number(btn.dataset.stepBtn) || 0;
+      if (window.innerWidth <= 960 || prefersReduced) {
+        setStoryStep(idx);
+      } else {
+        const trackTop = storyTrack.getBoundingClientRect().top + window.scrollY;
+        const scrollable = Math.max(1, storyTrack.offsetHeight - window.innerHeight);
+        const targetRatio = (idx + 0.15) / STORY_DATA.length;
+        window.scrollTo({ top: trackTop + scrollable * targetRatio, behavior: 'smooth' });
+        setStoryStep(idx);
+      }
+    });
 
     // Переключение экранов телефона в Hero
     document.getElementById('screenTabs').addEventListener('click', (e) => {

@@ -10,20 +10,20 @@
   <link rel="icon" href="./favicon.png" type="image/png" />
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#0b0d14; --surface:#11141c; --raised:#1a1e28; --hair:rgba(238,240,245,.08); --text:#eef0f5; --sec:#a3a9b8; --muted:#7a8296; --accent:#38bdf8; }
+    :root { --bg:#05070B; --surface:rgba(255,255,255,.048); --raised:rgba(255,255,255,.075); --hair:rgba(255,255,255,.085); --top:rgba(255,255,255,.18); --text:#F8FAFC; --sec:#94A3B8; --muted:#64748B; --accent:#38BDF8; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Golos Text',-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    body { font-family:'Golos Text',-apple-system,sans-serif; background:radial-gradient(620px 460px at 80% 8%, rgba(56,189,248,.11), transparent 72%), radial-gradient(560px 460px at 14% 55%, rgba(139,92,246,.08), transparent 72%), var(--bg); color:var(--text); line-height:1.65; min-height:100vh; }
     .wrap { max-width:840px; margin:0 auto; padding:24px 16px 64px; }
     header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:20px; border-bottom:1px solid var(--hair); margin-bottom:32px; flex-wrap:wrap; }
     .brand { display:inline-flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:500; font-size:17px; }
-    .brand img { width:28px; height:28px; border-radius:6px; }
-    .btn { display:inline-flex; align-items:center; height:40px; padding:0 16px; border-radius:8px; background:var(--text); color:#07080d; font-weight:500; font-size:13.5px; text-decoration:none; }
-    .btn-sec { background:var(--raised); color:var(--text); border:1px solid var(--hair); }
+    .brand img { width:30px; height:30px; border-radius:8px; border:1px solid rgba(255,255,255,.14); }
+    .btn { display:inline-flex; align-items:center; height:40px; padding:0 16px; border-radius:10px; background:var(--text); color:#05070B; font-weight:500; font-size:13.5px; text-decoration:none; }
+    .btn-sec { background:var(--raised); color:var(--text); border:1px solid var(--hair); border-top-color:var(--top); backdrop-filter:blur(16px); }
     .crumb { font-size:13px; color:var(--muted); margin-bottom:12px; }
     .crumb a { color:var(--sec); text-decoration:none; }
     h1 { font-size:clamp(26px,4vw,36px); font-weight:500; line-height:1.15; margin-bottom:14px; letter-spacing:-.02em; }
     .lead { font-size:16px; color:var(--sec); margin-bottom:28px; }
-    .card { background:var(--surface); border:1px solid var(--hair); border-radius:14px; padding:20px; margin-bottom:16px; }
+    .card { background:linear-gradient(180deg, rgba(255,255,255,.065) 0%, rgba(255,255,255,.024) 100%); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); border:1px solid var(--hair); border-top-color:var(--top); border-radius:18px; padding:22px; margin-bottom:16px; box-shadow:0 20px 44px -20px rgba(0,0,0,.75); }
     h2 { font-size:19px; font-weight:500; margin-bottom:10px; color:var(--text); }
     p, li { font-size:14.5px; color:var(--sec); margin-bottom:10px; }
     ul { padding-left:20px; }
@@ -67,7 +67,9 @@
       <div style="display:flex;gap:16px;flex-wrap:wrap;">
         <a href="./index.html">Калькулятор</a>
         <a href="./sutki-troe.html">Сутки 1/3</a>
+        <a href="./vahta.html">Вахта 15/15</a>
         <a href="./nochnye-smeny.html">Ночные ТК РФ</a>
+        <a href="./kalendar-norma.html">Норма часов</a>
         <a href="./privacy.html">Конфиденциальность</a>
       </div>
     </footer>

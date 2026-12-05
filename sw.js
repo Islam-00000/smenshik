@@ -1,9 +1,10 @@
-const CACHE_NAME = 'smenshik-web-v4';
+const CACHE_NAME = 'smenshik-web-v7';
 const ASSETS = [
   './',
   './index.html',
   './2-2.html',
   './sutki-troe.html',
+  './vahta.html',
   './nochnye-smeny.html',
   './kalendar-norma.html',
   './privacy.html',
