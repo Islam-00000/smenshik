@@ -74,7 +74,7 @@
             "name": "Как учитываются праздничные смены ×2 и 11-часовые смены с обедом?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "По ст. 153 ТК РФ работа в официальные государственные праздники оплачивается в двойном размере (×2). Если у вас 12-часовая смена с неоплачиваемым часом обеда, укажите 11 часов в настройках длительности смены."
+              "text": "При автоматическом расчёте ×2 применяется только к часам праздничной даты. Для смены 8 января с 20:00 до 08:00 9 января, если 9 января обычный рабочий день, это 4 часа. Неоплачиваемый перерыв отдельно не моделируется."
             }
           },
           {
@@ -1137,7 +1137,7 @@
       margin-bottom: 6px;
       font-weight: 400;
     }
-    select, input[type="number"], input[type="date"] {
+    select, input[type="number"], input[type="date"], input[type="time"] {
       width: 100%;
       height: 38px;
       padding: 0 12px;
@@ -1160,11 +1160,11 @@
       cursor: pointer;
     }
     select option { background: #0c1018; color: #f8fafc; }
-    input[type="number"], input[type="date"] {
+    input[type="number"], input[type="date"], input[type="time"] {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
     }
-    select:focus, input[type="number"]:focus, input[type="date"]:focus {
+    select:focus, input[type="number"]:focus, input[type="date"]:focus, input[type="time"]:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
     }
@@ -2494,6 +2494,18 @@
             </div>
           </div>
 
+          <div class="field-row">
+            <div class="field">
+              <label for="dayStartTime">Начало дневной / суток</label>
+              <input type="time" id="dayStartTime" value="08:00" step="60" />
+            </div>
+            <div class="field">
+              <label for="nightStartTime">Начало ночной</label>
+              <input type="time" id="nightStartTime" value="20:00" step="60" />
+            </div>
+          </div>
+          <p class="group-label">Часы считаются подряд от начала смены. Время неоплачиваемого перерыва отдельно не учитывается.</p>
+
           <div class="group-divider"></div>
           <div class="group-label">Оплата и налоги</div>
 
@@ -2649,6 +2661,7 @@
             <details class="breakdown">
               <summary>Ведомость расчёта</summary>
               <div class="breakdown-rows" id="breakdownRows"></div>
+              <p class="group-label">Часы смены, база и ночные относятся к дате начала. Праздничная доплата делится по календарным датам.</p>
             </details>
 
             <div class="toolbar-actions">
@@ -2691,9 +2704,9 @@
 
             <div class="legend">
               <div class="legend-item"><span class="dot" style="background: var(--accent)"></span> Дневная</div>
-              <div class="legend-item"><span class="dot" style="background: var(--night)"></span> Ночная (8ч ТК РФ)</div>
+              <div class="legend-item"><span class="dot" style="background: var(--night)"></span> Ночные часы (22:00–06:00)</div>
               <div class="legend-item"><span class="dot" style="background: var(--full)"></span> Сутки 24ч / ручная правка</div>
-              <div class="legend-item"><span class="mono" style="color: var(--negative); font-weight: 500;">×2</span> Праздничная смена</div>
+              <div class="legend-item"><span class="mono" style="color: var(--negative); font-weight: 500;">×2</span> Часы по двойному тарифу</div>
               <div class="legend-item" id="sharedLegendItem" style="display: none;"><span class="dot" style="background: var(--positive)"></span> <span id="sharedCountText">Общие выходные: 0</span></div>
             </div>
           </div>
@@ -2836,7 +2849,7 @@
         </details>
         <details class="faq-item">
           <summary>Как рассчитываются праздничные смены (×2)?</summary>
-          <p>При включённой опции «Двойная оплата праздников РФ (×2)» калькулятор автоматически помечает рабочие смены, выпадающие на государственные праздники (1–8 января, 23 февраля, 8 марта, 1 и 9 мая, 12 июня, 4 ноября), и начисляет двойную оплату по ст. 153 ТК РФ. Вы также можете поставить или снять отметку «×2» вручную на любой дате.</p>
+          <p>При включённой опции «Двойная оплата праздников РФ (×2)» доплата начисляется за часы в пределах праздничной даты. Например, если вы работали с 20:00 8 января до 08:00 9 января, а 9 января у вас обычный рабочий день, праздничных часов четыре. Ставка 500 ₽/ч даёт 2 000 ₽ доплаты до налога. Ночная доплата считается отдельно. Праздничная часть после полуночи относится к следующей дате, даже если на неё не назначена новая смена. Вручную можно включить или снять ×2 для всей смены; кнопка «Сбросить день» убирает ручные отметки и возвращает дату к графику. База и ночные в табеле, как и раньше, относятся к дате начала смены.</p>
         </details>
         <details class="faq-item">
           <summary>Как перенести график в Google Календарь или Apple Календарь?</summary>
@@ -2926,15 +2939,31 @@
     const toISO = (y, m, d) => `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const todayISO = toISO(now.getFullYear(), now.getMonth(), now.getDate());
 
+    const DAY_MIN = 1440;
+    const validTime = (value, fallback) => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value) ? value : fallback;
+    const fmtHours = minutes => (minutes / 60).toLocaleString('ru-RU', {maximumFractionDigits: 2});
+    const minutesAt = time => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+
+    // Civil clock minutes: the shift is at most 24 hours, so it touches at most two dates.
     function getShiftConfig() {
       const dh = Math.max(1, Math.min(24, Number(document.getElementById('dayHours').value) || 12));
       const nh = Math.max(1, Math.min(24, Number(document.getElementById('nightShiftHours').value) || 12));
+      const dayStart = minutesAt(validTime(document.getElementById('dayStartTime').value, '08:00'));
+      const nightStart = minutesAt(validTime(document.getElementById('nightStartTime').value, '20:00'));
+      function shift(hours, start, label, name, cls, color) {
+        const end = start + Math.round(hours * 60);
+        const overlap = (a, b) => Math.max(0, Math.min(end, b) - Math.max(start, a));
+        const firstMin = overlap(0, DAY_MIN);
+        const nextMin = overlap(DAY_MIN, 2 * DAY_MIN);
+        const nightMin = overlap(0, 360) + overlap(1320, DAY_MIN + 360) + overlap(DAY_MIN + 1320, 2 * DAY_MIN);
+        return {hours, firstMin, nextMin, night: nightMin / 60, label, name, cls, color, work: hours > 0};
+      }
       return {
-        day:   { hours: dh, night: 0,               label: `${dh}ч`,   name: 'Дневная',  cls: 'shift-day',   color: '#38BDF8', work: true },
-        day8:  { hours: 8,  night: 0,               label: '8ч',       name: '5/2 (8ч)', cls: 'shift-day',   color: '#38BDF8', work: true },
-        night: { hours: nh, night: Math.min(8, nh), label: `${nh}ч Н`, name: 'Ночная',   cls: 'shift-night', color: '#A78BFA', work: true },
-        full:  { hours: 24, night: 8,               label: '24ч',      name: 'Сутки 24ч',cls: 'shift-full',  color: '#FBBF24', work: true },
-        off:   { hours: 0,  night: 0,               label: '',         name: 'Выходной', cls: '',            color: '',        work: false }
+        day:   shift(dh, dayStart, `${dh}ч`, 'Дневная', 'shift-day', '#38BDF8'),
+        day8:  shift(8, dayStart, '8ч', '5/2 (8ч)', 'shift-day', '#38BDF8'),
+        night: shift(nh, nightStart, `${nh}ч Н`, 'Ночная', 'shift-night', '#A78BFA'),
+        full:  shift(24, dayStart, '24ч', 'Сутки 24ч', 'shift-full', '#FBBF24'),
+        off:   shift(0, 0, '', 'Выходной', '', '')
       };
     }
 
@@ -2946,7 +2975,9 @@
     document.getElementById('pattern').value = hasSharedUrl ? paramP : (savedState.pattern || '2-2-day');
     document.getElementById('startDate').value = urlParams.get('s') || savedState.startDate || todayISO;
     document.getElementById('dayHours').value = urlParams.get('dh') || (savedState.dayHours !== undefined ? savedState.dayHours : 12);
-    document.getElementById('nightShiftHours').value = savedState.nightShiftHours !== undefined ? savedState.nightShiftHours : 12;
+    document.getElementById('nightShiftHours').value = urlParams.get('nh') || (savedState.nightShiftHours !== undefined ? savedState.nightShiftHours : 12);
+    document.getElementById('dayStartTime').value = validTime(urlParams.get('ds') || savedState.dayStartTime, '08:00');
+    document.getElementById('nightStartTime').value = validTime(urlParams.get('ns') || savedState.nightStartTime, '20:00');
 
     const customParam = (urlParams.get('c') || '').split('-').map(Number);
     document.getElementById('cDay').value = customParam.length === 4 ? customParam[0] : (savedState.cDay !== undefined ? savedState.cDay : 2);
@@ -3025,6 +3056,8 @@
         startDate: document.getElementById('startDate').value,
         dayHours: Number(document.getElementById('dayHours').value) || 12,
         nightShiftHours: Number(document.getElementById('nightShiftHours').value) || 12,
+        dayStartTime: validTime(document.getElementById('dayStartTime').value, '08:00'),
+        nightStartTime: validTime(document.getElementById('nightStartTime').value, '20:00'),
         cDay: Number(document.getElementById('cDay').value) || 0,
         cNight: Number(document.getElementById('cNight').value) || 0,
         cFull: Number(document.getElementById('cFull').value) || 0,
@@ -3090,12 +3123,12 @@
             type = getPatternShiftType(y, m, d, startMs, seq);
           }
           const sh = SHIFTS[type];
-          const mmdd = iso.slice(5);
-          const isAutoHoliday = autoHolidays && RU_HOLIDAYS.has(mmdd);
-          const isHoliday = sh.work && (
-            holidayOverrides[iso] !== undefined ? Boolean(holidayOverrides[iso]) : isAutoHoliday
-          );
-          return { ...sh, type, isHoliday, iso };
+          // A manual mark always applies to this entire shift, as in previously saved schedules.
+          const manual = holidayOverrides[iso];
+          const marked = mmdd => manual !== undefined ? Boolean(manual) : autoHolidays && RU_HOLIDAYS.has(mmdd);
+          const hFirst = sh.firstMin && marked(iso.slice(5)) ? sh.firstMin : 0;
+          const hNext = sh.nextMin && marked(new Date(Date.UTC(y, m, d + 1)).toISOString().slice(5, 10)) ? sh.nextMin : 0;
+          return { ...sh, type, hFirst, hNext, isHoliday: hFirst + hNext > 0, iso };
         }
       };
     }
@@ -3128,7 +3161,7 @@
 
       if (today.work) {
         dot.style.background = today.color;
-        statusEl.innerHTML = `<strong>Сегодня, ${dateStr}</strong> · ${today.name} (${today.hours} ч${today.isHoliday ? ' · ×2' : ''})`;
+        statusEl.innerHTML = `<strong>Сегодня, ${dateStr}</strong> · ${today.name} (${today.hours} ч${today.isHoliday ? ` · ×2: ${fmtHours(today.hFirst + today.hNext)} ч` : ''})`;
         let offIn = null;
         for (let step = 1; step <= 31; step++) {
           const nd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + step);
@@ -3177,7 +3210,7 @@
         if (resolver.getShift(y, m, d).work) workDaysTotal++;
       }
 
-      let totalHours = 0, nightHoursTotal = 0, holidayDaysCount = 0;
+      let totalHours = 0, nightHoursTotal = 0, holidayMinutes = 0;
       let baseRegular = 0, holidayExtraSum = 0, nightSum = 0, advGross = 0;
 
       for (let d = 1; d <= daysInMonth; d++) {
@@ -3198,14 +3231,33 @@
         }
 
         const nBonus = sh.night * hourly * opts.nightPct;
-        const hExtra = sh.isHoliday ? dayBase : 0;
-        if (sh.isHoliday) holidayDaysCount++;
-
+        // Put each premium in the calendar period where those minutes actually fell.
+        const hMonth = sh.hFirst + (d < daysInMonth ? sh.hNext : 0);
+        const hAdvance = (d <= 15 ? sh.hFirst : 0) + (d < 15 ? sh.hNext : 0);
+        holidayMinutes += hMonth;
+        holidayExtraSum += hMonth / 60 * hourly;
+        advGross += hAdvance / 60 * hourly;
         baseRegular += dayBase;
-        holidayExtraSum += hExtra;
         nightSum += nBonus;
+        if (d <= 15) advGross += dayBase + nBonus;
+      }
 
-        if (d <= 15) advGross += dayBase + hExtra + nBonus;
+      // Midnight on the 1st: the source shift may be in the preceding month or year.
+      const prev = new Date(y, m, 0);
+      const py = prev.getFullYear(), pm = prev.getMonth(), pd = prev.getDate();
+      const lastShift = resolver.getShift(py, pm, pd);
+      if (lastShift.hNext) {
+        let hourly = opts.rate;
+        if (opts.payMode === 'per_shift') hourly = opts.rate / lastShift.hours;
+        if (opts.payMode === 'monthly_fixed') {
+          let prevWorkDays = 0;
+          for (let d = 1; d <= pd; d++) if (resolver.getShift(py, pm, d).work) prevWorkDays++;
+          hourly = opts.rate / prevWorkDays / lastShift.hours;
+        }
+        const carry = lastShift.hNext / 60 * hourly;
+        holidayMinutes += lastShift.hNext;
+        holidayExtraSum += carry;
+        advGross += carry;
       }
 
       const monthNorm = getMonthNorm(y, m, opts);
@@ -3230,7 +3282,7 @@
         workDaysTotal,
         totalHours,
         nightHoursTotal,
-        holidayDaysCount,
+        holidayMinutes,
         overtimeHours,
         baseRegular,
         holidayExtraSum,
@@ -3337,8 +3389,8 @@
 
       document.getElementById('breakdownRows').innerHTML = [
         `<div class="breakdown-row"><span>База (${stats.workDaysTotal} смен / ${stats.totalHours} ч)</span><strong>${fmtMoney(stats.baseRegular)}</strong></div>`,
-        `<div class="breakdown-row"><span>Ночные (${stats.nightHoursTotal} ч · +${Math.round(opts.nightPct*100)}%)</span><strong>+${fmtMoney(stats.nightSum)}</strong></div>`,
-        `<div class="breakdown-row"><span>Праздничные ×2 (${stats.holidayDaysCount} смен)</span><strong>+${fmtMoney(stats.holidayExtraSum)}</strong></div>`,
+        `<div class="breakdown-row"><span>Ночные (${fmtHours(stats.nightHoursTotal * 60)} ч · +${Math.round(opts.nightPct*100)}%)</span><strong>+${fmtMoney(stats.nightSum)}</strong></div>`,
+        `<div class="breakdown-row"><span>Праздничные ×2 (${fmtHours(stats.holidayMinutes)} ч)</span><strong>+${fmtMoney(stats.holidayExtraSum)}</strong></div>`,
         stats.overtimeExtra > 0 ? `<div class="breakdown-row"><span>Переработка (${stats.overtimeHours} ч · ×1.5)</span><strong>+${fmtMoney(stats.overtimeExtra)}</strong></div>` : '',
         opts.bonus > 0 ? `<div class="breakdown-row"><span>Премия</span><strong>+${fmtMoney(opts.bonus)}</strong></div>` : '',
         opts.penalty > 0 ? `<div class="breakdown-row"><span>Вычет</span><strong style="color:var(--negative)">−${fmtMoney(opts.penalty)}</strong></div>` : '',
@@ -3348,7 +3400,7 @@
 
       lastReportText = [
         `Сменщик — ${MONTHS[viewMonth]} ${viewYear}`,
-        `Смен: ${stats.workDaysTotal} · Часов: ${stats.totalHours} (ночных: ${stats.nightHoursTotal} ч, праздничных ×2: ${stats.holidayDaysCount})`,
+        `Смен: ${stats.workDaysTotal} · Часов: ${stats.totalHours} (ночных: ${fmtHours(stats.nightHoursTotal * 60)} ч, праздничных ×2: ${fmtHours(stats.holidayMinutes)} ч)`,
         `Аванс (1–15): ${fmtMoney(stats.advRounded)}`,
         `Зарплата (16–31): ${fmtMoney(stats.restRounded)}`,
         `Доплаты (ночные, ×2, перераб.): ${fmtMoney((stats.nightSum + stats.holidayExtraSum + stats.overtimeExtra) * (1 - stats.taxRate))}`,
@@ -3375,7 +3427,7 @@
         const el = document.createElement('div');
         el.className = `day-cell ${sh.cls} ${!isCurr ? 'muted' : ''} ${sh.iso === todayISO ? 'today' : ''} ${hasCustomOverride ? 'has-override' : ''} ${isBothOff ? 'both-off' : ''}`;
         el.innerHTML =
-          (sh.isHoliday ? `<span class="holiday-tag">×2</span>` : (isBothOff ? `<span class="shared-tag">Общ</span>` : '')) +
+          (sh.isHoliday ? `<span class="holiday-tag" title="По двойному тарифу: ${fmtHours(sh.hFirst + sh.hNext)} ч">×2</span>` : (isBothOff ? `<span class="shared-tag">Общ</span>` : '')) +
           `<div class="day-num">${d}</div>` +
           (sh.work ? `<div class="day-meta" style="color:${sh.color}">${sh.label}</div>` : '');
 
@@ -3593,7 +3645,7 @@
       document.getElementById('autoNormToggle').checked = false;
     });
 
-    ['pattern','startDate','dayHours','nightShiftHours','cDay','cNight','cFull','cOff','payMode','rate','nightBonus','bonus','penalty','autoNormToggle','normHours','overtimeToggle','autoHolidays','netToggle','partnerToggle','partnerPattern','partnerStart'].forEach(id => {
+    ['pattern','startDate','dayHours','nightShiftHours','dayStartTime','nightStartTime','cDay','cNight','cFull','cOff','payMode','rate','nightBonus','bonus','penalty','autoNormToggle','normHours','overtimeToggle','autoHolidays','netToggle','partnerToggle','partnerPattern','partnerStart'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => { saveState(); render(); });
       document.getElementById(id).addEventListener('change', () => { saveState(); render(); });
     });
@@ -3626,7 +3678,10 @@
       const params = new URLSearchParams({
         p: pat,
         s: document.getElementById('startDate').value,
-        dh: document.getElementById('dayHours').value
+        dh: document.getElementById('dayHours').value,
+        nh: document.getElementById('nightShiftHours').value,
+        ds: validTime(document.getElementById('dayStartTime').value, '08:00'),
+        ns: validTime(document.getElementById('nightStartTime').value, '20:00')
       });
       if (pat === 'custom') {
         params.set('c', [
@@ -3668,7 +3723,7 @@
             `UID:${sh.iso}-${sh.type}@smenshik`,
             `DTSTART;VALUE=DATE:${startStr}`,
             `DTEND;VALUE=DATE:${endStr}`,
-            `SUMMARY:Смена: ${sh.name} (${sh.hours}ч${sh.isHoliday ? ' ×2' : ''})`,
+            `SUMMARY:Смена: ${sh.name} (${sh.hours}ч${sh.isHoliday ? ` · ×2: ${fmtHours(sh.hFirst + sh.hNext).replace(',', '.')}ч` : ''})`,
             'END:VEVENT'
           );
         }
