@@ -1,7 +1,11 @@
-const CACHE_NAME = 'smenshik-web-v8';
+const CACHE_NAME = 'smenshik-web-v9';
 const ASSETS = [
   './',
   './index.html',
+  './smena-ui.css?v=9',
+  './smena-ui.js?v=9',
+  './shift-engine.js?v=9',
+  './app-screen-219.webp',
   './2-2.html',
   './sutki-troe.html',
   './vahta.html',
@@ -42,6 +46,17 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request))
+      .catch(async () => {
+        const cache = await caches.open(CACHE_NAME);
+        const exact = await cache.match(event.request);
+        if (exact) return exact;
+        const u = new URL(event.request.url);
+        if (event.request.mode === 'navigate' && u.origin === self.location.origin) {
+          const clean = new URL(u.pathname, self.location.origin);
+          const fallback = await cache.match(clean.href);
+          if (fallback) return fallback;
+        }
+        return Response.error();
+      })
   );
 });
